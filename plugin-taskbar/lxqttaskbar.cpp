@@ -450,8 +450,10 @@ void LXQtTaskBar::settingsChanged()
     mWheelEventsAction = mPlugin->settings()->value(QStringLiteral("wheelEventsAction"), 1).toInt();
     mWheelDeltaThreshold = mPlugin->settings()->value(QStringLiteral("wheelDeltaThreshold"), 300).toInt();
 
+    // Match a comma surrounded by optional whitespace
+    static const QRegularExpression comma{QStringLiteral("\\s*,\\s*")};
     mExcludedList = mPlugin->settings()->value(QStringLiteral("excludedList")).toString()
-                    .split(QRegularExpression(QStringLiteral("\\s*,\\s*")), Qt::SkipEmptyParts);
+                    .split(comma, Qt::SkipEmptyParts);
     const auto wins = mBackend->getCurrentWindows();
     for(WId win : wins)
     {
