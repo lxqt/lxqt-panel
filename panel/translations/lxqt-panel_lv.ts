@@ -444,12 +444,12 @@ Vai vēlaties noņemt šo paneli?</translation>
     <message>
         <location filename="../lxqtpanelapplication.cpp" line="340"/>
         <source>Use alternate configuration file.</source>
-        <translation>Izmantot citu konfigurācijas failu.</translation>
+        <translation>Izmantot citu konfigurācijas datni.</translation>
     </message>
     <message>
         <location filename="../lxqtpanelapplication.cpp" line="341"/>
         <source>Configuration file</source>
-        <translation>Konfigurācijas fails</translation>
+        <translation>Konfigurācijas datne</translation>
     </message>
 </context>
 </TS>
