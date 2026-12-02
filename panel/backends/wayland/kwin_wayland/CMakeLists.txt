@@ -34,10 +34,14 @@ install(TARGETS ${NAME} DESTINATION ${PLUGIN_DIR}/${BACKEND}) # install the *.so
 
 target_link_libraries(${NAME} ${QTX_LIBRARIES} Qt6::Concurrent Qt6::WaylandClient)
 
-qt6_generate_wayland_protocol_client_sources(${NAME} FILES
-    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/plasma-window-management.xml
+qt6_generate_wayland_protocol_client_sources(${NAME}
+    PRIVATE_CODE
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/plasma-window-management.xml
 )
 
-qt6_generate_wayland_protocol_client_sources(${NAME} FILES
-    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/org-kde-plasma-virtual-desktop.xml
+qt6_generate_wayland_protocol_client_sources(${NAME}
+    PRIVATE_CODE
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/org-kde-plasma-virtual-desktop.xml
 )
