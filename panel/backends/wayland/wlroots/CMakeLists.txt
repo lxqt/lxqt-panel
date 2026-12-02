@@ -31,7 +31,9 @@ install(TARGETS ${NAME} DESTINATION ${PLUGIN_DIR}/${BACKEND}) # install the *.so
 
 target_link_libraries(${NAME} ${QTX_LIBRARIES} Qt6::Concurrent Qt6Xdg)
 
-qt6_generate_wayland_protocol_client_sources(${NAME} FILES
-    ${CMAKE_CURRENT_SOURCE_DIR}/wlr-foreign-toplevel-management-unstable-v1.xml
-    ${CMAKE_CURRENT_SOURCE_DIR}/ext-workspace-v1.xml
+qt6_generate_wayland_protocol_client_sources(${NAME}
+    PRIVATE_CODE
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/wlr-foreign-toplevel-management-unstable-v1.xml
+        ${CMAKE_CURRENT_SOURCE_DIR}/ext-workspace-v1.xml
 )
