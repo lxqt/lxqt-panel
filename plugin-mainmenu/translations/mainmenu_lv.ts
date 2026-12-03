@@ -27,7 +27,7 @@
         <location filename="../lxqtmainmenu.cpp" line="478"/>
         <source>A file with the same name already exists.
 Do you want to overwrite it?</source>
-        <translation>Fails ar tādu pašu nosaukumu jau pastāv.
+        <translation>Datne ar tādu pašu nosaukumu jau pastāv.
 Vai vēlaties to pārrakstīt?</translation>
     </message>
     <message>
@@ -38,7 +38,7 @@ Vai vēlaties to pārrakstīt?</translation>
     <message>
         <location filename="../lxqtmainmenu.cpp" line="485"/>
         <source>The file cannot be overwritten.</source>
-        <translation>Failu nevar pārrakstīt.</translation>
+        <translation>Datni nevar pārrakstīt.</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenu.cpp" line="491"/>
@@ -81,12 +81,12 @@ Vai vēlaties to pārrakstīt?</translation>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="96"/>
         <source>Menu file</source>
-        <translation>Izvēlnes fails</translation>
+        <translation>Izvēlnes datne</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="102"/>
         <source>Menu file:</source>
-        <translation>Izvēlnes fails:</translation>
+        <translation>Izvēlnes datne:</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="147"/>
@@ -131,12 +131,12 @@ Vai vēlaties to pārrakstīt?</translation>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="118"/>
         <source>Keyboard Shortcut</source>
-        <translation>Īsinājumtaustiņš</translation>
+        <translation>Saīsne</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="124"/>
         <source>Click the button to record shortcut:</source>
-        <translation>Noklikšķiniet uz pogas, lai ierakstītu īsinājumtaustiņu:</translation>
+        <translation>Noklikšķiniet uz pogas, lai ierakstītu saīsni:</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="79"/>
@@ -148,12 +148,12 @@ Vai vēlaties to pārrakstīt?</translation>
         <source>Modify or add a shortcut to &apos;lxqt-qdbus openmenu&apos;
 in the compositor settings under Wayland</source>
         <translation>Wayland vidē kompozitora iestatījumos mainiet vai pievienojiet
-īsinājumtaustiņu komandai „lxqt-qdbus openmenu”</translation>
+saīsņu komandai „lxqt-qdbus openmenu”</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="184"/>
         <source>Choose icon file</source>
-        <translation>Izvēlieties ikonas failu</translation>
+        <translation>Izvēlieties ikonas datni</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="186"/>
@@ -163,12 +163,12 @@ in the compositor settings under Wayland</source>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="198"/>
         <source>Choose menu file</source>
-        <translation>Izvēlieties izvēlnes failu</translation>
+        <translation>Izvēlieties izvēlnes datni</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="200"/>
         <source>Menu files (*.menu)</source>
-        <translation>Izvēlnes faili (*.menu)</translation>
+        <translation>Izvēlnes datnes (*.menu)</translation>
     </message>
 </context>
 </TS>

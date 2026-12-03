@@ -67,22 +67,22 @@
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="125"/>
         <source>Menu file</source>
-        <translation>Izvēlnes fails</translation>
+        <translation>Izvēlnes datne</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="131"/>
         <source>Menu file:</source>
-        <translation>Izvēlnes fails:</translation>
+        <translation>Izvēlnes datne:</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="147"/>
         <source>Keyboard Shortcut</source>
-        <translation>Īsinājumtaustiņš</translation>
+        <translation>Saīsne</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="166"/>
         <source>Click the button to record shortcut:</source>
-        <translation>Noklikšķiniet uz pogas, lai ierakstītu īsinājumtaustiņu:</translation>
+        <translation>Noklikšķiniet uz pogas, lai ierakstītu saīsni:</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="176"/>
@@ -139,12 +139,12 @@
         <source>Modify or add a shortcut to &apos;lxqt-qdbus openmenu&apos;
 in the compositor settings under Wayland</source>
         <translation>Wayland vidē kompozitora iestatījumos mainiet vai pievienojiet
-īsinājumtaustiņu komandai „lxqt-qdbus openmenu”</translation>
+saīsņu komandai „lxqt-qdbus openmenu”</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="187"/>
         <source>Choose icon file</source>
-        <translation>Izvēlieties ikonas failu</translation>
+        <translation>Izvēlieties ikonas datni</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="189"/>
@@ -154,12 +154,12 @@ in the compositor settings under Wayland</source>
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="201"/>
         <source>Choose menu file</source>
-        <translation>Izvēlieties izvēlnes failu</translation>
+        <translation>Izvēlieties izvēlnes datni</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="203"/>
         <source>Menu files (*.menu)</source>
-        <translation>Izvēlnes faili (*.menu)</translation>
+        <translation>Izvēlnes datnes (*.menu)</translation>
     </message>
 </context>
 <context>
@@ -203,7 +203,7 @@ in the compositor settings under Wayland</source>
         <location filename="../lxqtfancymenuwindow.cpp" line="366"/>
         <source>A file with the same name already exists.
 Do you want to overwrite it?</source>
-        <translation>Fails ar tādu pašu nosaukumu jau pastāv.
+        <translation>Datne ar tādu pašu nosaukumu jau pastāv.
 Vai vēlaties to pārrakstīt?</translation>
     </message>
     <message>
@@ -214,7 +214,7 @@ Vai vēlaties to pārrakstīt?</translation>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="373"/>
         <source>The file cannot be overwritten.</source>
-        <translation>Failu nevar pārrakstīt.</translation>
+        <translation>Datni nevar pārrakstīt.</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="380"/>
@@ -234,12 +234,12 @@ Vai vēlaties to pārrakstīt?</translation>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="717"/>
         <source>No Executable</source>
-        <translation>Nav izpildāmā faila</translation>
+        <translation>Nav izpildāmās datnes</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="718"/>
         <source>Cannot find &lt;b&gt;%1&lt;/b&gt; executable.</source>
-        <translation>Neizdevās atrast izpildāmo failu &lt;b&gt;%1&lt;/b&gt;.</translation>
+        <translation>Neizdevās atrast izpildāmo datni &lt;b&gt;%1&lt;/b&gt;.</translation>
     </message>
 </context>
 </TS>

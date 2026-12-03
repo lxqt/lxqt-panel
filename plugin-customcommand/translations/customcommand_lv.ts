@@ -29,7 +29,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="344"/>
         <source>Use icon from theme or browse file</source>
-        <translation>Izmantot ikonu no motīva vai izvēlēties failu</translation>
+        <translation>Izmantot ikonu no motīva vai izvēlēties datni</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="138"/>
@@ -198,7 +198,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="41"/>
         <source>image file path</source>
-        <translation>attēla faila ceļš</translation>
+        <translation>attēla datnes ceļš</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="42"/>
@@ -293,7 +293,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="278"/>
         <source>Select Icon File</source>
-        <translation>Izvēlieties ikonas failu</translation>
+        <translation>Izvēlieties ikonas datni</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="278"/>

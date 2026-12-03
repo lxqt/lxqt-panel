@@ -16,12 +16,12 @@
     <message>
         <location filename="../lxqtvolume.cpp" line="77"/>
         <source>Mute/unmute sound volume</source>
-        <translation>Izslēgt/ieslēgt skaņu</translation>
+        <translation>Apklusināt/atjaunot skaņu</translation>
     </message>
     <message>
         <location filename="../lxqtvolume.cpp" line="138"/>
         <source>Volume Control: The following shortcuts can not be registered: %1</source>
-        <translation>Skaļuma regulēšana: neizdevās reģistrēt šos īsinājumtaustiņus: %1</translation>
+        <translation>Skaļuma regulēšana: neizdevās reģistrēt šīs saīsnes: %1</translation>
     </message>
     <message>
         <location filename="../lxqtvolume.cpp" line="314"/>
@@ -36,7 +36,7 @@
     <message>
         <location filename="../lxqtvolume.cpp" line="349"/>
         <source>(muted)</source>
-        <translation>(izslēgta skaņa)</translation>
+        <translation>(apklusināts)</translation>
     </message>
 </context>
 <context>
@@ -74,7 +74,7 @@
     <message>
         <location filename="../lxqtvolumeconfiguration.ui" line="63"/>
         <source>Mute on middle click</source>
-        <translation>Izslēgt skaņu ar vidējo klikšķi</translation>
+        <translation>Apklusināt ar vidējo klikšķi</translation>
     </message>
     <message>
         <location filename="../lxqtvolumeconfiguration.ui" line="70"/>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../volumepopup.cpp" line="539"/>
         <source>Mute</source>
-        <translation>Izslēgt skaņu</translation>
+        <translation>Apklusināt</translation>
     </message>
     <message>
         <location filename="../volumepopup.cpp" line="545"/>

@@ -11,7 +11,7 @@
     <message>
         <location filename="../lxqtquicklaunch.cpp" line="231"/>
         <source>File/URL &apos;%1&apos; cannot be embedded into QuickLaunch for now</source>
-        <translation>Failu/URL „%1” pašlaik nevar iegult ātrajā palaidējā</translation>
+        <translation>Datni/URL „%1” pašlaik nevar iegult ātrajā palaidējā</translation>
     </message>
     <message>
         <location filename="../lxqtquicklaunch.cpp" line="337"/>

@@ -11,7 +11,7 @@
     <message>
         <location filename="../showdesktop.cpp" line="90"/>
         <source>Show Desktop: Global shortcut &apos;%1&apos; cannot be registered</source>
-        <translation>Rādīt darbvirsmu: neizdevās reģistrēt globālo īsinājumtaustiņu „%1”</translation>
+        <translation>Rādīt darbvirsmu: neizdevās reģistrēt globālo saīsni „%1”</translation>
     </message>
     <message>
         <location filename="../showdesktop.cpp" line="53"/>
