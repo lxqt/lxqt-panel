@@ -31,6 +31,9 @@
 #include "../panel/pluginsettings.h"
 #include "../panel/ilxqtpanelplugin.h"
 
+#include <algorithm>
+#include <climits>
+
 StatusNotifierWidget::StatusNotifierWidget(ILXQtPanelPlugin *plugin, QWidget *parent) :
     QWidget(parent),
     mPlugin(plugin),
@@ -115,6 +118,7 @@ void StatusNotifierWidget::itemAdded(QString serviceAndPath)
     // show/hide the added item appropriately and show mShowBtn if needed
     connect(button, &StatusNotifierButton::titleFound, this, [this, button] (const QString &title) {
         mItemTitles << title;
+        applyItemOrder();
         if (mAutoHideList.contains(title))
         {
             if (!mForceVisible)
@@ -209,6 +213,8 @@ void StatusNotifierWidget::settingsChanged()
     mAttentionPeriod = mPlugin->settings()->value(QStringLiteral("attentionPeriod"), 5).toInt();
     mAutoHideList = mPlugin->settings()->value(QStringLiteral("autoHideList")).toStringList();
     mHideList = mPlugin->settings()->value(QStringLiteral("hideList")).toStringList();
+    mItemOrder = mPlugin->settings()->value(QStringLiteral("itemOrder")).toStringList();
+    applyItemOrder();
 
     // show/hide items as well as showBtn appropriately
     const auto allButtons = findChildren<StatusNotifierButton *>(QString(), Qt::FindDirectChildrenOnly);
@@ -245,6 +251,35 @@ void StatusNotifierWidget::settingsChanged()
     }
     else if (!mForceVisible)
         mShowBtn->show();
+}
+
+void StatusNotifierWidget::applyItemOrder()
+{
+    // Items listed in "itemOrder" come first, in that order; other items keep
+    // their current (registration) order after them. The "+" button is not moved.
+    QLayout *lay = layout();
+    QList<StatusNotifierButton *> buttons;
+    for (int i = 0; i < lay->count(); ++i)
+    {
+        if (auto btn = qobject_cast<StatusNotifierButton *>(lay->itemAt(i)->widget()))
+            buttons << btn;
+    }
+    if (buttons.size() < 2)
+        return;
+
+    QList<StatusNotifierButton *> sorted = buttons;
+    std::stable_sort(sorted.begin(), sorted.end(), [this] (StatusNotifierButton *a, StatusNotifierButton *b) {
+        const int ia = mItemOrder.indexOf(a->title());
+        const int ib = mItemOrder.indexOf(b->title());
+        return (ia < 0 ? INT_MAX : ia) < (ib < 0 ? INT_MAX : ib);
+    });
+    if (sorted == buttons)
+        return; // already in order
+
+    for (auto btn : std::as_const(buttons))
+        lay->removeWidget(btn);
+    for (auto btn : std::as_const(sorted))
+        lay->addWidget(btn);
 }
 
 void StatusNotifierWidget::realign()

@@ -33,6 +33,8 @@ namespace Ui {
     class StatusNotifierConfiguration;
 }
 
+class QPushButton;
+
 class StatusNotifierConfiguration : public LXQtPanelPluginConfigDialog
 {
     Q_OBJECT
@@ -48,6 +50,13 @@ private:
 
     QStringList mAutoHideList;
     QStringList mHideList;
+    QStringList mItemOrder;
+    QStringList mItems;
+    QPushButton *mMoveUpBtn;
+    QPushButton *mMoveDownBtn;
+
+    void fillTable();
+    void moveCurrentItem(int step);
 
     void loadSettings();
 

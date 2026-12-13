@@ -27,6 +27,8 @@
 #include "ui_statusnotifierconfiguration.h"
 #include <QPushButton>
 #include <QComboBox>
+#include <QHBoxLayout>
+#include <QIcon>
 
 StatusNotifierConfiguration::StatusNotifierConfiguration(PluginSettings *settings, QWidget *parent):
     LXQtPanelPluginConfigDialog(settings, parent),
@@ -42,7 +44,24 @@ StatusNotifierConfiguration::StatusNotifierConfiguration(PluginSettings *setting
 
     ui->tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->tableWidget->horizontalHeader()->setSectionsClickable(false);
-    ui->tableWidget->sortByColumn(0, Qt::AscendingOrder);
+    ui->tableWidget->setSelectionBehavior(QAbstractItemView::SelectRows);
+
+    // Buttons for arranging the items (the panel shows them in this order)
+    mMoveUpBtn = new QPushButton(QIcon::fromTheme(QStringLiteral("go-up")), tr("Move Up"), this);
+    mMoveDownBtn = new QPushButton(QIcon::fromTheme(QStringLiteral("go-down")), tr("Move Down"), this);
+    auto orderLayout = new QHBoxLayout;
+    orderLayout->addStretch();
+    orderLayout->addWidget(mMoveUpBtn);
+    orderLayout->addWidget(mMoveDownBtn);
+    ui->verticalLayout_2->addLayout(orderLayout);
+    mMoveUpBtn->setEnabled(false);
+    mMoveDownBtn->setEnabled(false);
+    connect(mMoveUpBtn, &QAbstractButton::clicked, this, [this] { moveCurrentItem(-1); });
+    connect(mMoveDownBtn, &QAbstractButton::clicked, this, [this] { moveCurrentItem(1); });
+    connect(ui->tableWidget, &QTableWidget::currentCellChanged, this, [this] (int row) {
+        mMoveUpBtn->setEnabled(row > 0);
+        mMoveDownBtn->setEnabled(row >= 0 && row < ui->tableWidget->rowCount() - 1);
+    });
 
     loadSettings();
 
@@ -61,6 +80,7 @@ void StatusNotifierConfiguration::loadSettings()
     ui->attentionSB->setValue(settings().value(QStringLiteral("attentionPeriod"), 5).toInt());
     mAutoHideList = settings().value(QStringLiteral("autoHideList")).toStringList();
     mHideList = settings().value(QStringLiteral("hideList")).toStringList();
+    mItemOrder = settings().value(QStringLiteral("itemOrder")).toStringList();
 }
 
 void StatusNotifierConfiguration::saveSettings()
@@ -69,18 +89,38 @@ void StatusNotifierConfiguration::saveSettings()
     settings().setValue(QStringLiteral("attentionPeriod"), ui->attentionSB->value());
     settings().setValue(QStringLiteral("autoHideList"), mAutoHideList);
     settings().setValue(QStringLiteral("hideList"), mHideList);
+    settings().setValue(QStringLiteral("itemOrder"), mItemOrder);
 }
 
 void StatusNotifierConfiguration::addItems(const QStringList &items)
 {
+    mItems = items;
+    fillTable();
+}
+
+void StatusNotifierConfiguration::fillTable()
+{
+    // ordered items first (as saved), then the rest alphabetically
+    QStringList rest = mItems;
+    QStringList items;
+    for (const auto &item : std::as_const(mItemOrder))
+    {
+        if (rest.removeAll(item) > 0)
+            items << item;
+    }
+    rest.sort(Qt::CaseInsensitive);
+    items << rest;
+
+    const int current = ui->tableWidget->currentRow();
+    ui->tableWidget->clearContents();
     ui->tableWidget->setRowCount(items.size());
     ui->tableWidget->setSortingEnabled(false);
     int index = 0;
-    for (const auto &item : items)
+    for (const auto &item : std::as_const(items))
     {
         // first column
         QTableWidgetItem *widgetItem = new QTableWidgetItem(item);
-        widgetItem->setFlags(widgetItem->flags() & ~Qt::ItemIsEditable & ~Qt::ItemIsSelectable);
+        widgetItem->setFlags(widgetItem->flags() & ~Qt::ItemIsEditable);
         ui->tableWidget->setItem(index, 0, widgetItem);
         // second column
         QComboBox *cb = new QComboBox();
@@ -112,10 +152,38 @@ void StatusNotifierConfiguration::addItems(const QStringList &items)
         ui->tableWidget->setCellWidget(index, 1, cb);
         ++ index;
     }
-    ui->tableWidget->setSortingEnabled(true);
-    ui->tableWidget->horizontalHeader()->setSortIndicatorShown(false);
-    ui->tableWidget->setCurrentCell(0, 1);
+    ui->tableWidget->setCurrentCell(qBound(0, current, items.size() - 1), 0);
 }
+
+void StatusNotifierConfiguration::moveCurrentItem(int step)
+{
+    const int row = ui->tableWidget->currentRow();
+    const int target = row + step;
+    if (row < 0 || target < 0 || target >= ui->tableWidget->rowCount())
+        return;
+
+    QStringList shown;
+    for (int i = 0; i < ui->tableWidget->rowCount(); ++i)
+    {
+        if (QTableWidgetItem *widgetItem = ui->tableWidget->item(i, 0))
+            shown << widgetItem->text();
+    }
+    shown.move(row, target);
+
+    // keep the saved position of items that are not running now
+    QStringList order = shown;
+    for (const auto &item : std::as_const(mItemOrder))
+    {
+        if (!order.contains(item))
+            order << item;
+    }
+    mItemOrder = order;
+    saveSettings();
+
+    ui->tableWidget->setCurrentCell(target, 0);
+    fillTable();
+}
+
 
 void StatusNotifierConfiguration::dialogButtonsAction(QAbstractButton *btn)
 {
@@ -124,6 +192,7 @@ void StatusNotifierConfiguration::dialogButtonsAction(QAbstractButton *btn)
     QDialogButtonBox *box = qobject_cast<QDialogButtonBox*>(btn->parent());
     if (box && box->buttonRole(btn) == QDialogButtonBox::ResetRole)
     {
+        fillTable(); // the order may have been reset too
         for (int i = 0; i < ui->tableWidget->rowCount(); ++i)
         {
             if (auto cb = qobject_cast<QComboBox*>(ui->tableWidget->cellWidget(i, 1)))

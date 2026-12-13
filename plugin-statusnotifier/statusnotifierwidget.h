@@ -60,6 +60,8 @@ protected:
     void enterEvent(QEnterEvent *event) override;
 
 private:
+    void applyItemOrder();
+
     ILXQtPanelPlugin *mPlugin;
 
     QTimer mHideTimer;
@@ -69,6 +71,7 @@ private:
     QStringList mItemTitles;
     QStringList mAutoHideList;
     QStringList mHideList;
+    QStringList mItemOrder;
     QToolButton *mShowBtn;
     int mAttentionPeriod;
     bool mForceVisible;
