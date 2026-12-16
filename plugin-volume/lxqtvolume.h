@@ -72,6 +72,8 @@ protected slots:
     void updateTrayIconFromDefaultSink();
 
 private:
+    void setActiveSink(AudioDevice *sink);
+
     AudioEngine *m_engine;
     VolumeButton *m_volumeButton;
     int m_defaultSinkIndex;

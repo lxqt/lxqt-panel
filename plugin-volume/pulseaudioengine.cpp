@@ -69,6 +69,14 @@ void PulseAudioEngine::sinkInfoCallback(pa_context *context, const pa_sink_info 
     emit pulseEngine->sinkInfoReceived(PulseAudioDevice{*info});
 }
 
+void PulseAudioEngine::serverInfoCallback(pa_context *, const pa_server_info *info, void *userdata)
+{
+    PulseAudioEngine *pulseEngine = static_cast<PulseAudioEngine*>(userdata);
+
+    if (info && info->default_sink_name)
+        emit pulseEngine->defaultSinkNameReceived(QString::fromUtf8(info->default_sink_name));
+}
+
 void PulseAudioEngine::contextEventCallback(pa_context * /*context*/, const char *
 #ifdef PULSEAUDIO_ENGINE_DEBUG
         name
@@ -127,7 +135,9 @@ void PulseAudioEngine::contextSuccessCallback(pa_context *, int , void *userdata
 void PulseAudioEngine::contextSubscriptionCallback(pa_context * /*context*/, pa_subscription_event_type_t t, uint32_t idx, void *userdata)
 {
     PulseAudioEngine *pulseEngine = static_cast<PulseAudioEngine*>(userdata);
-    if (PA_SUBSCRIPTION_EVENT_REMOVE == t)
+    if ((t & PA_SUBSCRIPTION_EVENT_FACILITY_MASK) == PA_SUBSCRIPTION_EVENT_SERVER)
+        pulseEngine->requestServerInfo();
+    else if (PA_SUBSCRIPTION_EVENT_REMOVE == t)
         emit pulseEngine->sinkRemoved(idx);
     else
         pulseEngine->requestSinkInfoUpdate(idx);
@@ -165,6 +175,7 @@ PulseAudioEngine::PulseAudioEngine(QObject *parent) :
     connect(this, &PulseAudioEngine::contextStateChanged, this, &PulseAudioEngine::handleContextStateChanged);
     connect(this, &PulseAudioEngine::sinkRemoved, this, &PulseAudioEngine::removeSink, Qt::QueuedConnection);
     connect(this, &PulseAudioEngine::sinkInfoReceived, this, &PulseAudioEngine::addOrUpdateSink, Qt::QueuedConnection);
+    connect(this, &PulseAudioEngine::defaultSinkNameReceived, this, &PulseAudioEngine::setDefaultSinkName, Qt::QueuedConnection);
 
     connectContext();
 }
@@ -290,10 +301,12 @@ void PulseAudioEngine::setupSubscription()
     pa_threaded_mainloop_lock(m_mainLoop);
 
     pa_operation *operation;
-    operation = pa_context_subscribe(m_context, PA_SUBSCRIPTION_MASK_SINK, contextSuccessCallback, this);
+    operation = pa_context_subscribe(m_context, static_cast<pa_subscription_mask_t>(PA_SUBSCRIPTION_MASK_SINK | PA_SUBSCRIPTION_MASK_SERVER), contextSuccessCallback, this);
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING)
         pa_threaded_mainloop_wait(m_mainLoop);
     pa_operation_unref(operation);
+
+    requestServerInfo();
 
     pa_threaded_mainloop_unlock(m_mainLoop);
 }
@@ -388,6 +401,30 @@ void PulseAudioEngine::retrieveSinkInfo(uint32_t idx)
     pa_operation_unref(operation);
 
     pa_threaded_mainloop_unlock(m_mainLoop);
+}
+
+void PulseAudioEngine::requestServerInfo()
+{
+    pa_operation *const operation = pa_context_get_server_info(m_context, serverInfoCallback, this);
+    if (operation)
+        pa_operation_unref(operation);
+}
+
+void PulseAudioEngine::setDefaultSinkName(const QString &name)
+{
+    if (m_defaultSinkName == name)
+        return;
+
+    m_defaultSinkName = name;
+    emit systemDefaultSinkChanged();
+}
+
+AudioDevice *PulseAudioEngine::systemDefaultSink() const
+{
+    for (AudioDevice *dev : m_sinks)
+        if (dev->name() == m_defaultSinkName)
+            return dev;
+    return nullptr;
 }
 
 void PulseAudioEngine::setMute(AudioDevice *device, bool state)

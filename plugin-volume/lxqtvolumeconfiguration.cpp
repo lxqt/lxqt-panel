@@ -112,6 +112,7 @@ void LXQtVolumeConfiguration::audioEngineChanged(bool checked)
             settings().setValue(QStringLiteral(SETTINGS_AUDIO_ENGINE), QStringLiteral("Oss"));
     }
     ui->ignoreMaxVolumeCheckBox->setEnabled(canIgnoreMaxVolume);
+    ui->devAddedCombo->setVisible(!ui->pulseAudioRadioButton->isChecked());
 }
 
 void LXQtVolumeConfiguration::sinkSelectionChanged(int index)
@@ -179,6 +180,7 @@ void LXQtVolumeConfiguration::loadSettings()
     // currently, this option is only supported by the pulse audio backend
     if(!ui->pulseAudioRadioButton->isChecked())
         ui->ignoreMaxVolumeCheckBox->setEnabled(false);
+    ui->devAddedCombo->setVisible(!ui->pulseAudioRadioButton->isChecked());
 
     setComboboxIndexByData(ui->devAddedCombo, settings().value(QStringLiteral(SETTINGS_DEVICE), SETTINGS_DEFAULT_DEVICE), 1);
     ui->muteOnMiddleClickCheckBox->setChecked(settings().value(QStringLiteral(SETTINGS_MUTE_ON_MIDDLECLICK), SETTINGS_DEFAULT_MUTE_ON_MIDDLECLICK).toBool());
