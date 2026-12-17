@@ -48,6 +48,10 @@ private:
 
     QStringList mAutoHideList;
     QStringList mHideList;
+    QStringList mCustomOrder;
+    QStringList mAvailableItems;
+
+    void moveItem(int offset);
 
     void loadSettings();
 

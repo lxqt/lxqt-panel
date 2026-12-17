@@ -29,6 +29,26 @@
     </layout>
    </item>
    <item>
+    <widget class="QCheckBox" name="customOrderCB">
+     <property name="text">
+      <string>Use custom icon order</string>
+     </property>
+     <property name="toolTip">
+      <string>Use the order in the table for the panel icons.</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="dragOrderCB">
+     <property name="text">
+      <string>Enable Ctrl+drag reordering in the panel</string>
+     </property>
+     <property name="toolTip">
+      <string>Close this dialog, then hold Ctrl and drag an icon onto another icon.</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <property name="spacing">
       <number>5</number>
@@ -80,7 +100,7 @@
    <item>
     <widget class="QGroupBox" name="groupBox">
      <property name="title">
-      <string>Change visibility of items</string>
+      <string>Change visibility and order of items</string>
      </property>
      <layout class="QVBoxLayout" name="verticalLayout_2">
       <item>
@@ -102,6 +122,24 @@
          </property>
         </column>
        </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="customOrderLayout">
+        <item>
+         <widget class="QPushButton" name="moveUpButton">
+          <property name="text">
+           <string>Move up</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="moveDownButton">
+          <property name="text">
+           <string>Move down</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>

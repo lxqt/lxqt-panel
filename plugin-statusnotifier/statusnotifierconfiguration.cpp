@@ -27,6 +27,9 @@
 #include "ui_statusnotifierconfiguration.h"
 #include <QPushButton>
 #include <QComboBox>
+#include <QSignalBlocker>
+#include <algorithm>
+#include <utility>
 
 StatusNotifierConfiguration::StatusNotifierConfiguration(PluginSettings *settings, QWidget *parent):
     LXQtPanelPluginConfigDialog(settings, parent),
@@ -42,11 +45,19 @@ StatusNotifierConfiguration::StatusNotifierConfiguration(PluginSettings *setting
 
     ui->tableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->tableWidget->horizontalHeader()->setSectionsClickable(false);
-    ui->tableWidget->sortByColumn(0, Qt::AscendingOrder);
+    ui->tableWidget->setSelectionBehavior(QAbstractItemView::SelectRows);
 
     loadSettings();
 
-    connect(ui->orderCB, &QCheckBox::toggled, this, &StatusNotifierConfiguration::saveSettings);
+    const auto refreshOrder = [this] {
+        addItems(mAvailableItems);
+        saveSettings();
+    };
+    connect(ui->orderCB, &QCheckBox::toggled, this, refreshOrder);
+    connect(ui->customOrderCB, &QCheckBox::toggled, this, refreshOrder);
+    connect(ui->dragOrderCB, &QCheckBox::toggled, this, &StatusNotifierConfiguration::saveSettings);
+    connect(ui->moveUpButton, &QPushButton::clicked, this, [this] { moveItem(-1); });
+    connect(ui->moveDownButton, &QPushButton::clicked, this, [this] { moveItem(1); });
     connect(ui->attentionSB, &QAbstractSpinBox::editingFinished, this, &StatusNotifierConfiguration::saveSettings);
 }
 
@@ -57,7 +68,15 @@ StatusNotifierConfiguration::~StatusNotifierConfiguration()
 
 void StatusNotifierConfiguration::loadSettings()
 {
+    const QSignalBlocker reverseBlocker(ui->orderCB);
+    const QSignalBlocker customBlocker(ui->customOrderCB);
+    const QSignalBlocker dragBlocker(ui->dragOrderCB);
     ui->orderCB->setChecked(settings().value(QStringLiteral("reverseOrder"), false).toBool());
+    ui->customOrderCB->setChecked(settings().value(QStringLiteral("customOrderEnabled"), false).toBool());
+    ui->dragOrderCB->setChecked(settings().value(QStringLiteral("dragOrderEnabled"), true).toBool());
+    ui->dragOrderCB->setEnabled(ui->customOrderCB->isChecked());
+    mCustomOrder = settings().value(QStringLiteral("customOrder")).toStringList();
+    mCustomOrder.removeDuplicates();
     ui->attentionSB->setValue(settings().value(QStringLiteral("attentionPeriod"), 5).toInt());
     mAutoHideList = settings().value(QStringLiteral("autoHideList")).toStringList();
     mHideList = settings().value(QStringLiteral("hideList")).toStringList();
@@ -69,18 +88,47 @@ void StatusNotifierConfiguration::saveSettings()
     settings().setValue(QStringLiteral("attentionPeriod"), ui->attentionSB->value());
     settings().setValue(QStringLiteral("autoHideList"), mAutoHideList);
     settings().setValue(QStringLiteral("hideList"), mHideList);
+    settings().setValue(QStringLiteral("customOrder"), mCustomOrder);
+    settings().setValue(QStringLiteral("customOrderEnabled"), ui->customOrderCB->isChecked());
+    settings().setValue(QStringLiteral("dragOrderEnabled"), ui->dragOrderCB->isChecked());
 }
 
 void StatusNotifierConfiguration::addItems(const QStringList &items)
 {
-    ui->tableWidget->setRowCount(items.size());
+    mAvailableItems = items;
+    mAvailableItems.removeDuplicates();
+    for (const auto &item : std::as_const(mAvailableItems))
+        if (!mCustomOrder.contains(item))
+            mCustomOrder.append(item);
+
+    const bool custom = ui->customOrderCB->isChecked();
+    QStringList ordered;
+    if (custom)
+    {
+        for (const auto &item : std::as_const(mCustomOrder))
+            if (mAvailableItems.contains(item))
+                ordered.append(item);
+        if (ui->orderCB->isChecked())
+            std::reverse(ordered.begin(), ordered.end());
+    }
+    else
+    {
+        ordered = mAvailableItems;
+        ordered.sort();
+    }
+
+    ui->dragOrderCB->setEnabled(custom);
+    ui->moveUpButton->setEnabled(custom);
+    ui->moveDownButton->setEnabled(custom);
     ui->tableWidget->setSortingEnabled(false);
+    ui->tableWidget->setRowCount(0);
+    ui->tableWidget->setRowCount(ordered.size());
     int index = 0;
-    for (const auto &item : items)
+    for (const auto &item : std::as_const(ordered))
     {
         // first column
         QTableWidgetItem *widgetItem = new QTableWidgetItem(item);
-        widgetItem->setFlags(widgetItem->flags() & ~Qt::ItemIsEditable & ~Qt::ItemIsSelectable);
+        widgetItem->setFlags(widgetItem->flags() & ~Qt::ItemIsEditable);
         ui->tableWidget->setItem(index, 0, widgetItem);
         // second column
         QComboBox *cb = new QComboBox();
@@ -112,34 +160,41 @@ void StatusNotifierConfiguration::addItems(const QStringList &items)
         ui->tableWidget->setCellWidget(index, 1, cb);
         ++ index;
     }
-    ui->tableWidget->setSortingEnabled(true);
     ui->tableWidget->horizontalHeader()->setSortIndicatorShown(false);
-    ui->tableWidget->setCurrentCell(0, 1);
+    if (!ordered.isEmpty())
+        ui->tableWidget->setCurrentCell(0, 0);
+}
+
+void StatusNotifierConfiguration::moveItem(int offset)
+{
+    if (!ui->customOrderCB->isChecked())
+        return;
+    const int row = ui->tableWidget->currentRow();
+    const int target = row + offset;
+    if (row < 0 || target < 0 || target >= ui->tableWidget->rowCount())
+        return;
+
+    const auto *from = ui->tableWidget->item(row, 0);
+    const auto *to = ui->tableWidget->item(target, 0);
+    if (!from || !to)
+        return;
+
+    const auto a = mCustomOrder.indexOf(from->text());
+    const auto b = mCustomOrder.indexOf(to->text());
+    if (a < 0 || b < 0)
+        return;
+
+    mCustomOrder.swapItemsAt(a, b);
+    addItems(mAvailableItems);
+    ui->tableWidget->setCurrentCell(target, 0);
+    saveSettings();
 }
 
 void StatusNotifierConfiguration::dialogButtonsAction(QAbstractButton *btn)
 {
-    LXQtPanelPluginConfigDialog::dialogButtonsAction(btn);
-    // also, apply the changes to the visibilities list if the Reset button is clicked
     QDialogButtonBox *box = qobject_cast<QDialogButtonBox*>(btn->parent());
-    if (box && box->buttonRole(btn) == QDialogButtonBox::ResetRole)
-    {
-        for (int i = 0; i < ui->tableWidget->rowCount(); ++i)
-        {
-            if (auto cb = qobject_cast<QComboBox*>(ui->tableWidget->cellWidget(i, 1)))
-            {
-                if (QTableWidgetItem *widgetItem = ui->tableWidget->item(i, 0))
-                {
-                    cb->blockSignals(true); // we neither change visibility lists nor save settings here
-                    if (mAutoHideList.contains(widgetItem->text()))
-                        cb->setCurrentIndex(1);
-                    else if (mHideList.contains(widgetItem->text()))
-                        cb->setCurrentIndex(2);
-                    else
-                        cb->setCurrentIndex(0);
-                    cb->blockSignals(false);
-                }
-            }
-        }
-    }
+    const bool reset = box && box->buttonRole(btn) == QDialogButtonBox::ResetRole;
+    LXQtPanelPluginConfigDialog::dialogButtonsAction(btn);
+    if (reset)
+        addItems(mAvailableItems);
 }

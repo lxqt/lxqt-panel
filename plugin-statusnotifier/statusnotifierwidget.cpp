@@ -30,6 +30,148 @@
 #include "statusnotifierproxy.h"
 #include "../panel/pluginsettings.h"
 #include "../panel/ilxqtpanelplugin.h"
+#include <QVariant>
+#include <QApplication>
+#include <QMouseEvent>
+#include <QCursor>
+#include <functional>
+#include <algorithm>
+#include <utility>
+
+namespace
+{
+void applyIconOrder(LXQt::GridLayout *grid, const QStringList &order)
+{
+    // Use the initial registration order as the fallback and retain the
+    // show-hidden-items button at the original end of the layout.
+    const auto key = [&order](QLayoutItem *item) -> std::pair<qsizetype, qulonglong> {
+        auto *button = qobject_cast<StatusNotifierButton *>(item->widget());
+        if (!button)
+            return {-1, 0};
+        const auto rank = order.indexOf(button->title());
+        return {rank < 0 ? order.size() : rank,
+                button->property("customOrderSerial").toULongLong()};
+    };
+
+    QList<QLayoutItem *> sorted;
+    for (int i = 0; i < grid->count(); ++i)
+        sorted.append(grid->itemAt(i));
+    std::stable_sort(sorted.begin(), sorted.end(), [&key](auto *a, auto *b) {
+        return key(a) < key(b);
+    });
+    if (grid->itemsOrder() == LXQt::GridLayout::LastToFirst)
+        std::reverse(sorted.begin(), sorted.end());
+
+    for (int i = 0; i < sorted.size(); ++i)
+        for (int j = i; j < grid->count(); ++j)
+            if (grid->itemAt(j) == sorted.at(i))
+            {
+                if (i != j)
+                    grid->moveItem(j, i);
+                break;
+            }
+}
+
+// Only intercept modified left-button gestures. Normal SNI clicks, wheel
+// events and menus continue through the existing StatusNotifierButton.
+class IconDragFilter final : public QObject
+{
+public:
+    IconDragFilter(StatusNotifierButton *button, std::function<bool()> enabled,
+                   std::function<bool(QPoint)> move, std::function<void()> save)
+        : QObject(button), mButton(button), mEnabled(std::move(enabled)),
+          mMove(std::move(move)), mSave(std::move(save))
+    {
+        button->installEventFilter(this);
+    }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (watched != mButton)
+            return false;
+        switch (event->type())
+        {
+        case QEvent::MouseButtonPress:
+        case QEvent::MouseButtonDblClick:
+        {
+            auto *mouse = static_cast<QMouseEvent *>(event);
+            if (mouse->button() != Qt::LeftButton ||
+                mouse->modifiers() != Qt::ControlModifier || !mEnabled())
+                return false;
+            mStart = mouse->globalPosition().toPoint();
+            mActive = true;
+            mMoved = false;
+            mStarted = false;
+            mButton->grabMouse(QCursor(Qt::ClosedHandCursor));
+            return true;
+        }
+        case QEvent::MouseMove:
+        {
+            if (!mActive)
+                return false;
+            auto *mouse = static_cast<QMouseEvent *>(event);
+            if (mouse->buttons().testFlag(Qt::LeftButton))
+                update(mouse->globalPosition().toPoint());
+            else
+                finish();
+            return true;
+        }
+        case QEvent::MouseButtonRelease:
+        {
+            auto *mouse = static_cast<QMouseEvent *>(event);
+            if (!mActive || mouse->button() != Qt::LeftButton)
+                return false;
+            update(mouse->globalPosition().toPoint());
+            finish();
+            return true;
+        }
+        case QEvent::UngrabMouse:
+            if (mActive)
+            {
+                mActive = false;
+                if (mMoved)
+                    mSave();
+            }
+            return false;
+        default:
+            return false;
+        }
+    }
+
+private:
+    void update(const QPoint &pos)
+    {
+        if (!mStarted)
+            mStarted = (pos - mStart).manhattanLength() >= QApplication::startDragDistance();
+        if (mStarted && mEnabled() && mMove(pos))
+            mMoved = true;
+    }
+    void finish()
+    {
+        mActive = false;
+        if (QWidget::mouseGrabber() == mButton)
+            mButton->releaseMouse();
+        if (mMoved)
+            mSave();
+    }
+    StatusNotifierButton *mButton;
+    std::function<bool()> mEnabled;
+    std::function<bool(QPoint)> mMove;
+    std::function<void()> mSave;
+    QPoint mStart;
+    bool mActive = false;
+    bool mStarted = false;
+    bool mMoved = false;
+};
+
+QStringList configuredOrder(ILXQtPanelPlugin *plugin)
+{
+    if (!plugin->settings()->value(QStringLiteral("customOrderEnabled"), false).toBool())
+        return {};
+    return plugin->settings()->value(QStringLiteral("customOrder")).toStringList();
+}
+}
 
 StatusNotifierWidget::StatusNotifierWidget(ILXQtPanelPlugin *plugin, QWidget *parent) :
     QWidget(parent),
@@ -107,14 +249,60 @@ void StatusNotifierWidget::itemAdded(QString serviceAndPath)
     QString serv = serviceAndPath.left(slash);
     QString path = serviceAndPath.mid(slash);
     StatusNotifierButton *button = new StatusNotifierButton(serv, path, mPlugin, this);
+    static qulonglong registrationSerial = 0;
+    button->setProperty("customOrderSerial", QVariant::fromValue(++registrationSerial));
 
     mServices.insert(serviceAndPath, button);
     layout()->addWidget(button);
     button->show();
 
+    new IconDragFilter(button, [this, button] {
+        auto *settings = mPlugin->settings();
+        if (!settings->value(QStringLiteral("customOrderEnabled"), false).toBool() ||
+            !settings->value(QStringLiteral("dragOrderEnabled"), true).toBool() ||
+            button->title().isEmpty() || mItemTitles.count(button->title()) != 1)
+            return false;
+        // Avoid competing with the configuration dialog's cached settings.
+        for (auto *window : QApplication::topLevelWidgets())
+            if (window->isVisible() && window->objectName() == QStringLiteral("StatusNotifierConfigurationWindow"))
+                return false;
+        return true;
+    }, [this, button](const QPoint &pos) {
+        auto *grid = static_cast<LXQt::GridLayout *>(layout());
+        int from = -1, to = -1;
+        for (int i = 0; i < grid->count(); ++i)
+        {
+            auto *other = qobject_cast<StatusNotifierButton *>(grid->itemAt(i)->widget());
+            if (!other)
+                continue;
+            if (other == button)
+                from = i;
+            else if (other->isVisible() && !other->title().isEmpty() &&
+                     mItemTitles.count(other->title()) == 1 &&
+                     other->rect().contains(other->mapFromGlobal(pos)))
+                to = i;
+        }
+        if (from < 0 || to < 0 || from == to)
+            return false;
+        grid->moveItem(from, to);
+        grid->activate();
+        return true;
+    }, [this] {
+        auto *settings = mPlugin->settings();
+        QStringList order = itemTitles();
+        // Retain saved positions as far as possible for currently absent items.
+        const QStringList previous = settings->value(QStringLiteral("customOrder")).toStringList();
+        for (const auto &name : previous)
+            if (!order.contains(name))
+                order.append(name);
+        settings->setValue(QStringLiteral("customOrder"), order);
+        settings->sync();
+    });
+
     // show/hide the added item appropriately and show mShowBtn if needed
     connect(button, &StatusNotifierButton::titleFound, this, [this, button] (const QString &title) {
         mItemTitles << title;
+        applyIconOrder(static_cast<LXQt::GridLayout *>(layout()), configuredOrder(mPlugin));
         if (mAutoHideList.contains(title))
         {
             if (!mForceVisible)
@@ -206,6 +394,8 @@ void StatusNotifierWidget::settingsChanged()
         layout->setItemsOrder(LXQt::GridLayout::ItemsOrder::FirstToLast);
     }
 
+    applyIconOrder(layout, configuredOrder(mPlugin));
+
     mAttentionPeriod = mPlugin->settings()->value(QStringLiteral("attentionPeriod"), 5).toInt();
     mAutoHideList = mPlugin->settings()->value(QStringLiteral("autoHideList")).toStringList();
     mHideList = mPlugin->settings()->value(QStringLiteral("hideList")).toStringList();
@@ -269,7 +459,14 @@ void StatusNotifierWidget::realign()
 
 QStringList StatusNotifierWidget::itemTitles() const
 {
-    QStringList names = mItemTitles;
+    QStringList names;
+    const auto *grid = static_cast<const LXQt::GridLayout *>(layout());
+    for (int i = 0; i < grid->count(); ++i)
+        if (auto *button = qobject_cast<StatusNotifierButton *>(grid->itemAt(i)->widget()))
+            if (mItemTitles.contains(button->title()))
+                names.append(button->title());
+    if (grid->itemsOrder() == LXQt::GridLayout::LastToFirst)
+        std::reverse(names.begin(), names.end());
     names.removeDuplicates();
     return names;
 }
