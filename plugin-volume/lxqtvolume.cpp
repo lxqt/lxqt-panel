@@ -171,7 +171,8 @@ void LXQtVolume::setAudioEngine(AudioEngine *engine)
 
 void LXQtVolume::settingsChanged()
 {
-    m_defaultSinkIndex = settings()->value(QStringLiteral(SETTINGS_DEVICE), SETTINGS_DEFAULT_DEVICE).toInt();
+    const int oldDevice = settings()->value(QStringLiteral(SETTINGS_OLD_DEVICE), 0).toInt();
+    m_defaultSinkIndex = settings()->value(QStringLiteral(SETTINGS_SINK), oldDevice > 0 ? oldDevice : SETTINGS_SINK_SYSTEM_DEFAULT).toInt();
     QString engineName = settings()->value(QStringLiteral(SETTINGS_AUDIO_ENGINE), QStringLiteral(SETTINGS_DEFAULT_AUDIO_ENGINE)).toString();
     const bool new_engine = !m_engine || m_engine->backendName() != engineName;
     if (new_engine) {
@@ -217,7 +218,7 @@ void LXQtVolume::handleSinkListChanged()
         const QList<AudioDevice*> &sinks = m_engine->sinks();
         if (sinks.count() > 0)
         {
-            AudioDevice *sink = m_engine->systemDefaultSink();
+            AudioDevice *sink = followsSystemDefault() ? m_engine->systemDefaultSink() : nullptr;
             if (!sink)
                 sink = sinks.at(qBound(0, m_defaultSinkIndex, sinks.count() - 1));
             m_volumeButton->volumePopup()->setSinks(sinks, sink);
@@ -232,7 +233,7 @@ void LXQtVolume::handleSinkListChanged()
         }
 
         if (m_configDialog)
-            m_configDialog->setSinkList(m_engine->sinks());
+            m_configDialog->setSinkList(m_engine->sinks(), m_engine->hasSystemDefaultSink(), m_defaultSinkIndex);
     }
 }
 
@@ -273,17 +274,20 @@ void LXQtVolume::handleDefaultSinkRequested(AudioDevice *device)
     if (idx < 0)
         return;
 
-    if (m_engine->hasSystemDefaultSink())
-    {
-        m_engine->setDefaultSink(device);
+    m_engine->setDefaultSink(device);
+    if (followsSystemDefault())
         return;
-    }
 
     m_defaultSinkIndex = idx;
-    settings()->setValue(QStringLiteral(SETTINGS_DEVICE), m_defaultSinkIndex);
+    settings()->setValue(QStringLiteral(SETTINGS_SINK), m_defaultSinkIndex);
 
     setActiveSink(device);
     m_volumeButton->volumePopup()->setDefaultSink(device);
+}
+
+bool LXQtVolume::followsSystemDefault() const
+{
+    return m_defaultSinkIndex == SETTINGS_SINK_SYSTEM_DEFAULT && m_engine->hasSystemDefaultSink();
 }
 
 void LXQtVolume::setActiveSink(AudioDevice *sink)
@@ -349,7 +353,7 @@ QDialog *LXQtVolume::configureDialog()
         m_configDialog->setAttribute(Qt::WA_DeleteOnClose, true);
 
         if (m_engine)
-           m_configDialog->setSinkList(m_engine->sinks());
+           m_configDialog->setSinkList(m_engine->sinks(), m_engine->hasSystemDefaultSink(), m_defaultSinkIndex);
     }
     return m_configDialog;
 }

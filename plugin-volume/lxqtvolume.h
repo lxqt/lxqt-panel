@@ -72,6 +72,7 @@ protected slots:
     void updateTrayIconFromDefaultSink();
 
 private:
+    bool followsSystemDefault() const;
     void setActiveSink(AudioDevice *sink);
 
     AudioEngine *m_engine;

@@ -35,7 +35,8 @@
 
 #define SETTINGS_MIXER_COMMAND          "mixerCommand"
 #define SETTINGS_MUTE_ON_MIDDLECLICK    "showOnMiddleClick"
-#define SETTINGS_DEVICE                 "device"
+#define SETTINGS_OLD_DEVICE             "device"
+#define SETTINGS_SINK                   "sink"
 #define SETTINGS_STEP                   "volumeAdjustStep"
 #define SETTINGS_IGNORE_MAX_VOLUME      "ignoreMaxVolume"
 #define SETTINGS_AUDIO_ENGINE           "audioEngine"
@@ -43,7 +44,7 @@
 #define SETTINGS_SHOW_KEYBOARD_NOTIFICATIONS "showKeyboardNotifications"
 
 #define SETTINGS_DEFAULT_MUTE_ON_MIDDLECLICK    true
-#define SETTINGS_DEFAULT_DEVICE                 0
+#define SETTINGS_SINK_SYSTEM_DEFAULT            -1
 #define SETTINGS_DEFAULT_STEP                   5
 #ifdef USE_PULSEAUDIO
     #define SETTINGS_DEFAULT_MIXER_COMMAND      "pavucontrol-qt"
@@ -75,7 +76,7 @@ public:
     ~LXQtVolumeConfiguration();
 
 public slots:
-    void setSinkList(const QList<AudioDevice*> sinks);
+    void setSinkList(const QList<AudioDevice*> sinks, bool hasSystemDefault, int selected);
     void audioEngineChanged(bool checked);
     void sinkSelectionChanged(int index);
     void muteOnMiddleClickChanged(bool state);
