@@ -230,6 +230,7 @@ void VolumePopup::handleSetDefaultClicked()
         if (row.defaultButton == btn && row.device)
         {
             emit defaultSinkRequested(row.device);
+            updateDefaultButtons();
             return;
         }
     }

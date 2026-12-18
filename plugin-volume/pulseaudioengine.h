@@ -52,6 +52,8 @@ public:
     int volumeMax(AudioDevice */*device*/) const override { return m_maximumVolume; }
 
     bool setDefaultSink(AudioDevice *device) override;
+    bool hasSystemDefaultSink() const override { return true; }
+    AudioDevice *systemDefaultSink() const override;
 
     struct PulseAudioDevice
     {
@@ -77,15 +79,18 @@ signals:
     void readyChanged(bool ready);
     void sinkRemoved(uint32_t);
     void sinkInfoReceived(const PulseAudioDevice&);
+    void defaultSinkNameReceived(const QString &name);
 
 private slots:
     void handleContextStateChanged();
     void connectContext();
     void removeSink(uint32_t idx);
     void addOrUpdateSink(const PulseAudioDevice&);
+    void setDefaultSinkName(const QString &name);
 
 private:
     static void sinkInfoCallback(pa_context *, const pa_sink_info *, int, void *);
+    static void serverInfoCallback(pa_context *, const pa_server_info *, void *);
     static void contextStateCallback(pa_context *, void *);
     static void contextSuccessCallback(pa_context *, int, void *);
     static void contextSubscriptionCallback(pa_context *,
@@ -95,6 +100,7 @@ private:
     static void contextEventCallback(pa_context *, const char *, pa_proplist *, void *);
 
     void retrieveSinks();
+    void requestServerInfo();
     void setupSubscription();
     void requestSinkInfoUpdate(uint32_t idx);
 
@@ -108,6 +114,7 @@ private:
     int m_maximumVolume;
 
     QMap<AudioDevice *, pa_cvolume> m_cVolumeMap;
+    QString m_defaultSinkName;
 };
 
 #endif // PULSEAUDIOENGINE_H

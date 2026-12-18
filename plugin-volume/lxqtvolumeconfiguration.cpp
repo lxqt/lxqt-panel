@@ -76,19 +76,17 @@ LXQtVolumeConfiguration::~LXQtVolumeConfiguration()
     delete ui;
 }
 
-void LXQtVolumeConfiguration::setSinkList(const QList<AudioDevice *> sinks)
+void LXQtVolumeConfiguration::setSinkList(const QList<AudioDevice *> sinks, bool hasSystemDefault, int selected)
 {
-    // preserve the current index, as we change the list
-    int tmp_index = settings().value(QStringLiteral(SETTINGS_DEVICE), SETTINGS_DEFAULT_DEVICE).toInt();
-
     const bool old_block = ui->devAddedCombo->blockSignals(true);
     ui->devAddedCombo->clear();
 
-    for (const AudioDevice *dev : std::as_const(sinks)) {
-        ui->devAddedCombo->addItem(dev->description(), dev->index());
-    }
+    if (hasSystemDefault)
+        ui->devAddedCombo->addItem(tr("System default"), SETTINGS_SINK_SYSTEM_DEFAULT);
+    for (int i = 0; i < sinks.count(); ++i)
+        ui->devAddedCombo->addItem(sinks.at(i)->description(), i);
 
-    ui->devAddedCombo->setCurrentIndex(tmp_index);
+    setComboboxIndexByData(ui->devAddedCombo, selected, 0);
     ui->devAddedCombo->blockSignals(old_block);
 }
 
@@ -117,7 +115,7 @@ void LXQtVolumeConfiguration::audioEngineChanged(bool checked)
 void LXQtVolumeConfiguration::sinkSelectionChanged(int index)
 {
     if (!mLockSettingChanges)
-        settings().setValue(QStringLiteral(SETTINGS_DEVICE), index >= 0 ? index : 0);
+        settings().setValue(QStringLiteral(SETTINGS_SINK), index >= 0 ? ui->devAddedCombo->itemData(index).toInt() : SETTINGS_SINK_SYSTEM_DEFAULT);
 }
 
 void LXQtVolumeConfiguration::muteOnMiddleClickChanged(bool state)
@@ -180,7 +178,6 @@ void LXQtVolumeConfiguration::loadSettings()
     if(!ui->pulseAudioRadioButton->isChecked())
         ui->ignoreMaxVolumeCheckBox->setEnabled(false);
 
-    setComboboxIndexByData(ui->devAddedCombo, settings().value(QStringLiteral(SETTINGS_DEVICE), SETTINGS_DEFAULT_DEVICE), 1);
     ui->muteOnMiddleClickCheckBox->setChecked(settings().value(QStringLiteral(SETTINGS_MUTE_ON_MIDDLECLICK), SETTINGS_DEFAULT_MUTE_ON_MIDDLECLICK).toBool());
     ui->mixerLineEdit->setText(settings().value(QStringLiteral(SETTINGS_MIXER_COMMAND), QStringLiteral(SETTINGS_DEFAULT_MIXER_COMMAND)).toString());
     ui->stepSpinBox->setValue(settings().value(QStringLiteral(SETTINGS_STEP), SETTINGS_DEFAULT_STEP).toInt());

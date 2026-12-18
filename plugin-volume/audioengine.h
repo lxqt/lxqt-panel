@@ -48,6 +48,8 @@ public:
     virtual const QString backendName() const = 0;
 
     virtual bool setDefaultSink(AudioDevice *device);
+    virtual bool hasSystemDefaultSink() const { return false; }
+    virtual AudioDevice *systemDefaultSink() const { return nullptr; }
 
 public slots:
     virtual void commitDeviceVolume(AudioDevice *device) = 0;
@@ -58,6 +60,7 @@ public slots:
 
 signals:
     void sinkListChanged();
+    void systemDefaultSinkChanged();
 
 protected:
     QList<AudioDevice*> m_sinks;
