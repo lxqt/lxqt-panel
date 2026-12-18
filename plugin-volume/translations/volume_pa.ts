@@ -24,17 +24,17 @@
         <translation>ਵਾਲੀਅਮ ਕੰਟਰੋਲ: ਅੱਗੇ ਦਿੱਤੇ ਸ਼ਾਰਟਕੱਟਾਂ ਨੂੰ ਰਜਿਸਟਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ: %1</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="314"/>
+        <location filename="../lxqtvolume.cpp" line="333"/>
         <source>%1: %2%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>Volume: %1%%2</source>
         <translation>ਵਾਲੀਅਮ: %1%%2</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>(muted)</source>
         <translation>(ਮੌਨ ਹੈ)</translation>
     </message>
@@ -101,6 +101,11 @@
         <source>External Mixer</source>
         <translation>ਬਾਹਰੀ ਮਿਕਸਰ</translation>
     </message>
+    <message>
+        <location filename="../lxqtvolumeconfiguration.cpp" line="85"/>
+        <source>System default</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>VolumePopup</name>
@@ -115,18 +120,18 @@
         <translation>ਮਿਕਸਰ(&amp;x)</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="539"/>
+        <location filename="../volumepopup.cpp" line="540"/>
         <source>Mute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="545"/>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="546"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Set as default output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Default output</source>
         <translation type="unfinished"></translation>
     </message>

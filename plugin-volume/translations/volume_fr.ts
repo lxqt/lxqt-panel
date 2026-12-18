@@ -24,17 +24,17 @@
         <translation>Contrôle du volume&#x202f;: les raccourcis suivants ne peuvent pas être enregistrés &#x202f;: %1</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="314"/>
+        <location filename="../lxqtvolume.cpp" line="333"/>
         <source>%1: %2%</source>
         <translation>%1&#xa0;: %2%</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>Volume: %1%%2</source>
         <translation>Volume : %1%%2</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>(muted)</source>
         <translation>(muet)</translation>
     </message>
@@ -101,6 +101,11 @@
         <source>External Mixer</source>
         <translation>Mixer externe</translation>
     </message>
+    <message>
+        <location filename="../lxqtvolumeconfiguration.cpp" line="85"/>
+        <source>System default</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>VolumePopup</name>
@@ -115,18 +120,18 @@
         <translation>Mi&amp;xeur</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="539"/>
+        <location filename="../volumepopup.cpp" line="540"/>
         <source>Mute</source>
         <translation>Muet</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="545"/>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="546"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Set as default output</source>
         <translation>Définir comme sortie par défaut</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Default output</source>
         <translation>Sortie par défaut</translation>
     </message>

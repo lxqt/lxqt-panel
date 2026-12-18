@@ -24,17 +24,17 @@
         <translation>Ses Kontrol: Aşağıdaki kısayollar kaydedilemez: %1</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="314"/>
+        <location filename="../lxqtvolume.cpp" line="333"/>
         <source>%1: %2%</source>
         <translation>%1: %%2</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>Volume: %1%%2</source>
         <translation>Ses: %1%%2</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>(muted)</source>
         <translation>(sessiz)</translation>
     </message>
@@ -101,6 +101,11 @@
         <source>External Mixer</source>
         <translation>Harici Karıştırıcı</translation>
     </message>
+    <message>
+        <location filename="../lxqtvolumeconfiguration.cpp" line="85"/>
+        <source>System default</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>VolumePopup</name>
@@ -115,18 +120,18 @@
         <translation>&amp;Karıştırıcı</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="539"/>
+        <location filename="../volumepopup.cpp" line="540"/>
         <source>Mute</source>
         <translation>Sessize al</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="545"/>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="546"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Set as default output</source>
         <translation>Varsayılan çıkış olarak ayarla</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Default output</source>
         <translation>Varsayılan çıkış</translation>
     </message>
