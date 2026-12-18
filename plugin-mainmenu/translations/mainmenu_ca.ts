@@ -147,7 +147,8 @@ Voleu sobreescriure&apos;l?</translation>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="137"/>
         <source>Modify or add a shortcut to &apos;lxqt-qdbus openmenu&apos;
 in the compositor settings under Wayland</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifica o afegeix una drecera a «lxqt-qdbus openmenu»
+a la configuració del compositor amb Wayland</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="184"/>

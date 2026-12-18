@@ -26,7 +26,7 @@
     <message>
         <location filename="../lxqtvolume.cpp" line="314"/>
         <source>%1: %2%</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: %2%</translation>
     </message>
     <message>
         <location filename="../lxqtvolume.cpp" line="349"/>
@@ -117,18 +117,18 @@
     <message>
         <location filename="../volumepopup.cpp" line="539"/>
         <source>Mute</source>
-        <translation type="unfinished"></translation>
+        <translation>Silencia</translation>
     </message>
     <message>
         <location filename="../volumepopup.cpp" line="545"/>
         <location filename="../volumepopup.cpp" line="566"/>
         <source>Set as default output</source>
-        <translation type="unfinished"></translation>
+        <translation>Estableix com a sortida per defecte</translation>
     </message>
     <message>
         <location filename="../volumepopup.cpp" line="566"/>
         <source>Default output</source>
-        <translation type="unfinished"></translation>
+        <translation>Sortida per defecte</translation>
     </message>
 </context>
 </TS>
