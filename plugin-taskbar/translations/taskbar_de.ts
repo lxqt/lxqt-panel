@@ -4,7 +4,7 @@
 <context>
     <name>LXQtTaskBar</name>
     <message>
-        <location filename="../lxqttaskbar.cpp" line="649"/>
+        <location filename="../lxqttaskbar.cpp" line="651"/>
         <source>Activate task %1</source>
         <translation>Aufgabe %1 aktivieren</translation>
     </message>

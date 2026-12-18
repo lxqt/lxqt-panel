@@ -24,17 +24,17 @@
         <translation>음량 제어: 다음 단축키는 등록할 수 없습니다: %1</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="314"/>
+        <location filename="../lxqtvolume.cpp" line="333"/>
         <source>%1: %2%</source>
         <translation>%1: %2%</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>Volume: %1%%2</source>
         <translation>음량: %1%%2</translation>
     </message>
     <message>
-        <location filename="../lxqtvolume.cpp" line="349"/>
+        <location filename="../lxqtvolume.cpp" line="368"/>
         <source>(muted)</source>
         <translation>(음소거됨)</translation>
     </message>
@@ -101,6 +101,11 @@
         <source>External Mixer</source>
         <translation>외부 믹서</translation>
     </message>
+    <message>
+        <location filename="../lxqtvolumeconfiguration.cpp" line="85"/>
+        <source>System default</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>VolumePopup</name>
@@ -115,18 +120,18 @@
         <translation>믹서(&amp;X)</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="539"/>
+        <location filename="../volumepopup.cpp" line="540"/>
         <source>Mute</source>
         <translation>음소거</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="545"/>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="546"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Set as default output</source>
         <translation>기본 출력으로 지정</translation>
     </message>
     <message>
-        <location filename="../volumepopup.cpp" line="566"/>
+        <location filename="../volumepopup.cpp" line="567"/>
         <source>Default output</source>
         <translation>기본 출력</translation>
     </message>
