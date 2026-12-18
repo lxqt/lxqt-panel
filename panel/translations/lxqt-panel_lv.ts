@@ -315,12 +315,12 @@
     <message>
         <location filename="../config/configstyling.ui" line="142"/>
         <source>Background opacity:</source>
-        <translation>Fona necaurredzamība:</translation>
+        <translation>Fona necaurspīdība:</translation>
     </message>
     <message>
         <location filename="../config/configstyling.ui" line="174"/>
         <source>&lt;small&gt;Compositing is required for panel transparency.&lt;/small&gt;</source>
-        <translation>&lt;small&gt;Paneļa caurspīdīgumam nepieciešama kompozicionēšana.&lt;/small&gt;</translation>
+        <translation>&lt;small&gt;Paneļa caurspīdīgumam nepieciešama kompozitēšana.&lt;/small&gt;</translation>
     </message>
     <message>
         <location filename="../config/configstyling.ui" line="202"/>
