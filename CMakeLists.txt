@@ -20,44 +20,35 @@ endmacro()
 
 include(GNUInstallDirs)
 
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTORCC ON)
-
 set(REQUIRED_QT_VERSION "6.10.0")
 set(KF6_MINIMUM_VERSION "6.0.0")
 set(LXQT_GLOBALKEYS_MINIMUM_VERSION "2.5.0")
 set(LXQT_MINIMUM_VERSION "2.5.0")
+
+set( OLD_CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS}")
+find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
+include(LXQtTranslate)
 
 find_package(Qt6DBus ${REQUIRED_QT_VERSION} REQUIRED)
 find_package(Qt6LinguistTools ${REQUIRED_QT_VERSION} REQUIRED)
 find_package(Qt6Widgets ${REQUIRED_QT_VERSION} REQUIRED)
 find_package(Qt6Xml ${REQUIRED_QT_VERSION} REQUIRED)
 find_package(KF6WindowSystem ${KF6_MINIMUM_VERSION} REQUIRED)
-find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
 find_package(lxqt-globalkeys-ui ${LXQT_GLOBALKEYS_MINIMUM_VERSION} REQUIRED)
 find_package(lxqt-menu-data ${LXQT_MINIMUM_VERSION} REQUIRED)
 find_package(LayerShellQt REQUIRED)
-find_package(Qt6GuiPrivate REQUIRED)
-find_package(Qt6WaylandClientPrivate REQUIRED)
+find_package(Qt6GuiPrivate ${REQUIRED_QT_VERSION} REQUIRED)
+find_package(Qt6WaylandClientPrivate ${REQUIRED_QT_VERSION} REQUIRED)
 
 # Patch Version
 set(LXQT_PANEL_PATCH_VERSION 1)
 set(LXQT_PANEL_VERSION ${LXQT_MAJOR_VERSION}.${LXQT_MINOR_VERSION}.${LXQT_PANEL_PATCH_VERSION})
 add_definitions("-DLXQT_PANEL_VERSION=\"${LXQT_PANEL_VERSION}\"")
 
-include(LXQtPreventInSourceBuilds)
-include(LXQtTranslate)
-
 # All LXQtCompilerSettings except CMAKE_MODULE_LINKER_FLAGS work just fine
 # So we reset only these Flags after loading LXQtCompilerSettings
 # lxqt-build-tools:
 #  set(CMAKE_MODULE_LINKER_FLAGS "-Wl,--no-undefined ${SYMBOLIC_FLAGS} ${CMAKE_MODULE_LINKER_FLAGS}")
-message(STATUS "==OLD== CMAKE_MODULE_LINKER_FLAGS: ${CMAKE_MODULE_LINKER_FLAGS}")
-set( OLD_CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS}")
-include(LXQtCompilerSettings NO_POLICY_SCOPE)
 set(CMAKE_MODULE_LINKER_FLAGS "${OLD_CMAKE_MODULE_LINKER_FLAGS} ${SYMBOLIC_FLAGS}")
 
 # Warning: This must be before add_subdirectory(panel). Move with caution.
@@ -66,6 +57,7 @@ add_definitions(
     -DPLUGIN_DIR=\"${PLUGIN_DIR}\"
 )
 
+message(STATUS "==OLD== CMAKE_MODULE_LINKER_FLAGS: ${CMAKE_MODULE_LINKER_FLAGS}")
 message(STATUS "CMAKE Module linker flags: ${CMAKE_MODULE_LINKER_FLAGS}")
 message(STATUS "Panel plugins location: ${PLUGIN_DIR}")
 
