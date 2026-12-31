@@ -6,7 +6,7 @@
     <message>
         <location filename="../lxqtmainmenu.cpp" line="108"/>
         <source>Search...</source>
-        <translation>Табу...</translation>
+        <translation>Іздеу...</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenu.cpp" line="118"/>
@@ -27,8 +27,8 @@
         <location filename="../lxqtmainmenu.cpp" line="478"/>
         <source>A file with the same name already exists.
 Do you want to overwrite it?</source>
-        <translation>Осылай аталатын файл бар болып тұр.
-Оны үстінен жазу керек пе?</translation>
+        <translation>Бұл атаумен файл бар.
+Оның үстінен жазу керек пе?</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenu.cpp" line="484"/>
@@ -38,12 +38,12 @@ Do you want to overwrite it?</source>
     <message>
         <location filename="../lxqtmainmenu.cpp" line="485"/>
         <source>The file cannot be overwritten.</source>
-        <translation>Файлды үстінен жазу мүмкін емес.</translation>
+        <translation>Файлдың үстінен жазу мүмкін емес.</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenu.cpp" line="491"/>
         <source>Copy</source>
-        <translation>Көшіріп алу</translation>
+        <translation>Көшіру</translation>
     </message>
 </context>
 <context>
@@ -71,12 +71,12 @@ Do you want to overwrite it?</source>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="67"/>
         <source>Custom font size:</source>
-        <translation>Қаріп өлшемін таңдау:</translation>
+        <translation>Пайдаланушылық қаріп өлшемі:</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="77"/>
         <source> pt</source>
-        <translation> п</translation>
+        <translation> пт</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="96"/>
@@ -96,17 +96,17 @@ Do you want to overwrite it?</source>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="181"/>
         <source>Max. item width:</source>
-        <translation>Нәрсенің макс. ені:</translation>
+        <translation>Элементтің ең үлкен ені:</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="160"/>
         <source>Show matching entries:</source>
-        <translation>Сәйкес келетін жазбаларды көрсету:</translation>
+        <translation>Сәйкес элементтерді көрсету:</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="167"/>
         <source>Maximum visible items:</source>
-        <translation>Көрінетін нәрселердің макс. саны:</translation>
+        <translation>Көрінетін элементтердің ең үлкен саны:</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="153"/>
@@ -121,34 +121,34 @@ Do you want to overwrite it?</source>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="201"/>
         <source>Hide menu entries while searching</source>
-        <translation>Іздеу кезінде мәзір нәрселерін жасыру</translation>
+        <translation>Іздеу кезінде мәзір элементтерін жасыру</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="208"/>
         <source>Clear search upon showing menu</source>
-        <translation>Мәзірді көрсеткен кезде іздеу өрісін тазарту</translation>
+        <translation>Мәзір ашылғанда іздеу өрісін тазарту</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="118"/>
         <source>Keyboard Shortcut</source>
-        <translation>Пернетақта жарлығы</translation>
+        <translation>Пернелер тіркесімі</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.ui" line="124"/>
         <source>Click the button to record shortcut:</source>
-        <translation>Пернетақта жарлығын жазып алу үшін батырманы басыңыз:</translation>
+        <translation>Пернелер тіркесімін жазып алу үшін батырманы шертіңіз:</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="79"/>
         <source>Reset</source>
-        <translation>Тастау</translation>
+        <translation>Бастапқы күйіне қайтару</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="137"/>
         <source>Modify or add a shortcut to &apos;lxqt-qdbus openmenu&apos;
 in the compositor settings under Wayland</source>
-        <translation>&apos;lxqt-qdbus openmenu&apos; үшін жарлықты өзгерту немесе қосу
-композитор баптауларында, Wayland астында болады</translation>
+        <translation>«lxqt-qdbus openmenu» командасының пернелер тіркесімін
+Wayland композиторының баптауларында өзгертіңіз немесе қосыңыз</translation>
     </message>
     <message>
         <location filename="../lxqtmainmenuconfiguration.cpp" line="184"/>

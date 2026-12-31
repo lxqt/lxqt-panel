@@ -11,18 +11,18 @@
     <message>
         <location filename="../statusnotifierconfiguration.ui" line="25"/>
         <source>Reverse the order of items</source>
-        <translation>Элементтердің ретін кері өзгерту</translation>
+        <translation>Элементтердің ретін кері бұру</translation>
     </message>
     <message>
         <location filename="../statusnotifierconfiguration.ui" line="39"/>
         <location filename="../statusnotifierconfiguration.ui" line="49"/>
         <source>An auto-hiding item will remain visible for this period if it needs attention.</source>
-        <translation>Автоматты түрде жасырылатын элемент, егер назар аударуды талап етсе, осы уақыт бойы көрініп тұрады.</translation>
+        <translation>Автоматты түрде жасырылатын элемент назар аударуды қажет етсе, осы уақыт бойы көрініп тұрады.</translation>
     </message>
     <message>
         <location filename="../statusnotifierconfiguration.ui" line="42"/>
         <source>Attention period:</source>
-        <translation>Назар аудару кезеңі:</translation>
+        <translation>Көрсету ұзақтығы:</translation>
     </message>
     <message>
         <location filename="../statusnotifierconfiguration.ui" line="52"/>

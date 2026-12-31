@@ -34,7 +34,7 @@
     <message>
         <location filename="../directorymenuconfiguration.ui" line="39"/>
         <source>BaseDirectoryName</source>
-        <translation>Негізгі бума аты</translation>
+        <translation>Негізгі бума атауы</translation>
     </message>
     <message>
         <location filename="../directorymenuconfiguration.ui" line="46"/>
@@ -110,7 +110,7 @@
     <message>
         <location filename="../directorymenuconfiguration.cpp" line="176"/>
         <source>An error occurred while loading the icon.</source>
-        <translation>Таңбашаны жүктеу кезінде қате орын алды.</translation>
+        <translation>Таңбашаны жүктеу кезінде қате шықты.</translation>
     </message>
 </context>
 </TS>

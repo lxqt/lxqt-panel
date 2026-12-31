@@ -6,32 +6,32 @@
     <message>
         <location filename="../spacerconfiguration.ui" line="14"/>
         <source>Spacer Settings</source>
-        <translation>Ажыратқыш баптаулары</translation>
+        <translation>Аралық баптаулары</translation>
     </message>
     <message>
         <location filename="../spacerconfiguration.ui" line="20"/>
         <source>Space width:</source>
-        <translation>Ажыратқыш ені:</translation>
+        <translation>Аралық ені:</translation>
     </message>
     <message>
         <location filename="../spacerconfiguration.ui" line="54"/>
         <source>Space type:</source>
-        <translation>Ажыратқыш түрі:</translation>
+        <translation>Аралық түрі:</translation>
     </message>
     <message>
         <location filename="../spacerconfiguration.ui" line="27"/>
         <source>fixed</source>
-        <translation>бекітілген</translation>
+        <translation>тұрақты</translation>
     </message>
     <message>
         <location filename="../spacerconfiguration.ui" line="47"/>
         <source>expandable</source>
-        <translation>кеңейтілетін</translation>
+        <translation>созылмалы</translation>
     </message>
     <message>
         <location filename="../spacerconfiguration.cpp" line="34"/>
         <source>lined</source>
-        <translation>сызық</translation>
+        <translation>сызықты</translation>
     </message>
     <message>
         <location filename="../spacerconfiguration.cpp" line="35"/>
@@ -41,7 +41,7 @@
     <message>
         <location filename="../spacerconfiguration.cpp" line="36"/>
         <source>invisible</source>
-        <translation>жасырын</translation>
+        <translation>көрінбейтін</translation>
     </message>
 </context>
 </TS>

@@ -11,7 +11,7 @@
     <message>
         <location filename="../qeyesconfigdialog.cpp" line="51"/>
         <source>Number of eyes</source>
-        <translation>Көздер саны</translation>
+        <translation>Көз саны</translation>
     </message>
     <message>
         <location filename="../qeyesconfigdialog.cpp" line="57"/>
@@ -26,7 +26,7 @@
     <message>
         <location filename="../qeyesconfigdialog.cpp" line="108"/>
         <source>QEyes default</source>
-        <translation>QEyes әдепкісі</translation>
+        <translation>QEyes әдепкі баптауы</translation>
     </message>
 </context>
 </TS>

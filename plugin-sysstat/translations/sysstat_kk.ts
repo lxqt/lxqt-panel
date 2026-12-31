@@ -48,7 +48,7 @@
     <message>
         <location filename="../lxqtsysstatcolours.ui" line="80"/>
         <source>&amp;Nice</source>
-        <translation>&amp;Приоритет</translation>
+        <translation>&amp;Nice басымдығымен</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatcolours.ui" line="97"/>
@@ -73,7 +73,7 @@
     <message>
         <location filename="../lxqtsysstatcolours.ui" line="172"/>
         <source>Memory</source>
-        <translation>Жады</translation>
+        <translation>Жад</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatcolours.ui" line="185"/>
@@ -126,7 +126,7 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="34"/>
         <source>&amp;Minimal size</source>
-        <translation>&amp;Минималды өлшемі</translation>
+        <translation>&amp;Ең кіші өлшемі</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="44"/>
@@ -136,7 +136,7 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="54"/>
         <source>&amp;Title</source>
-        <translation>&amp;Тақырыбы</translation>
+        <translation>&amp;Атауы</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="64"/>
@@ -146,7 +146,7 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="80"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Minimal width if the panel is horizontal.&lt;/p&gt;&lt;p&gt;Minimal height if the panel is vertical.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Егер панель горизонталды болса, минималды ені.&lt;/p&gt;&lt;p&gt;Егер панель вертикалды болса, минималды биіктігі.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Панель горизонталды орналасса, ең кіші ені.&lt;/p&gt;&lt;p&gt;Панель вертикалды орналасса, ең кіші биіктігі.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="83"/>
@@ -171,7 +171,7 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="207"/>
         <source>Ma&amp;ximum</source>
-        <translation>Ма&amp;ксимум</translation>
+        <translation>Ең ү&amp;лкен мәні</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="222"/>
@@ -191,7 +191,7 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="286"/>
         <source>&amp;Source</source>
-        <translation>Қ&amp;айнар көзі</translation>
+        <translation>&amp;Дереккөзі</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="296"/>
@@ -211,12 +211,12 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="337"/>
         <source>Use c&amp;ustom colors</source>
-        <translation>Таңдау&amp;ыңызша түстерді пайдалану</translation>
+        <translation>&amp;Пайдаланушылық түстерді қолдану</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.ui" line="344"/>
         <source>Custom color ...</source>
-        <translation>Таңдауыңызша түс ...</translation>
+        <translation>Пайдаланушылық түс ...</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.cpp" line="41"/>
@@ -226,7 +226,7 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.cpp" line="42"/>
         <source>Memory</source>
-        <translation>Жады</translation>
+        <translation>Жад</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.cpp" line="43"/>
@@ -361,7 +361,7 @@
     <message>
         <location filename="../lxqtsysstatconfiguration.cpp" line="79"/>
         <source>memory</source>
-        <translation>жады</translation>
+        <translation>жад</translation>
     </message>
     <message>
         <location filename="../lxqtsysstatconfiguration.cpp" line="80"/>
@@ -375,13 +375,13 @@
         <location filename="../lxqtsysstat.cpp" line="404"/>
         <source>system: %1%&lt;br&gt;user: %2%&lt;br&gt;nice: %3%&lt;br&gt;other: %4%&lt;br&gt;freq: %5%</source>
         <comment>CPU tooltip information</comment>
-        <translation>жүйе: %1%&lt;br&gt;пайдаланушы: %2%&lt;br&gt;nice: %3%&lt;br&gt;басқа: %4%&lt;br&gt;жиілік: %5%</translation>
+        <translation>жүйе: %1%&lt;br&gt;пайдаланушы: %2%&lt;br&gt;nice басымдығымен: %3%&lt;br&gt;басқа: %4%&lt;br&gt;жиілік: %5%</translation>
     </message>
     <message>
         <location filename="../lxqtsysstat.cpp" line="453"/>
         <source>system: %1%&lt;br&gt;user: %2%&lt;br&gt;nice: %3%&lt;br&gt;other: %4%&lt;br&gt;freq: n/a</source>
         <comment>CPU tooltip information</comment>
-        <translation>жүйе: %1%&lt;br&gt;пайдаланушы: %2%&lt;br&gt;nice: %3%&lt;br&gt;басқа: %4%&lt;br&gt;жиілік: қолжетімсіз</translation>
+        <translation>жүйе: %1%&lt;br&gt;пайдаланушы: %2%&lt;br&gt;nice басымдығымен: %3%&lt;br&gt;басқа: %4%&lt;br&gt;жиілік: қолжетімсіз</translation>
     </message>
     <message>
         <location filename="../lxqtsysstat.cpp" line="495"/>
@@ -393,13 +393,13 @@
         <location filename="../lxqtsysstat.cpp" line="529"/>
         <source>used: %1%</source>
         <comment>Swap tooltip information</comment>
-        <translation>пайдаланылды: %1%</translation>
+        <translation>пайдаланылғаны: %1%</translation>
     </message>
     <message>
         <location filename="../lxqtsysstat.cpp" line="561"/>
         <source>min: %1%&lt;br&gt;max: %2%</source>
         <comment>Network tooltip information</comment>
-        <translation>мин: %1%&lt;br&gt;макс: %2%</translation>
+        <translation>ең азы: %1%&lt;br&gt;ең көбі: %2%</translation>
     </message>
 </context>
 </TS>

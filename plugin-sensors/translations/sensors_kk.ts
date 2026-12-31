@@ -26,7 +26,7 @@
     <message>
         <location filename="../lxqtsensorsconfiguration.ui" line="110"/>
         <source>Temperature scale</source>
-        <translation>Температура шкаласы</translation>
+        <translation>Температура өлшем бірлігі</translation>
     </message>
     <message>
         <location filename="../lxqtsensorsconfiguration.ui" line="116"/>
@@ -41,7 +41,7 @@
     <message>
         <location filename="../lxqtsensorsconfiguration.ui" line="91"/>
         <source>Blink status bars when the temperature is too high</source>
-        <translation>Температура тым жоғары болғанда күй жолақтарын жыпылықтату</translation>
+        <translation>Температура тым жоғары болса, күй жолақтарын жыпылықтату</translation>
     </message>
     <message>
         <location filename="../lxqtsensorsconfiguration.ui" line="97"/>
@@ -56,12 +56,12 @@
     <message>
         <location filename="../lxqtsensorsconfiguration.ui" line="158"/>
         <source>Detected chips:</source>
-        <translation>Табылған чиптер:</translation>
+        <translation>Анықталған чиптер:</translation>
     </message>
     <message>
         <location filename="../lxqtsensorsconfiguration.ui" line="175"/>
         <source>Chip features:</source>
-        <translation>Чип мүмкіндіктері:</translation>
+        <translation>Чип функциялары:</translation>
     </message>
     <message>
         <location filename="../lxqtsensorsconfiguration.cpp" line="206"/>

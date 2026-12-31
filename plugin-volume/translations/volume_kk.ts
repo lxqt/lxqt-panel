@@ -16,12 +16,12 @@
     <message>
         <location filename="../lxqtvolume.cpp" line="77"/>
         <source>Mute/unmute sound volume</source>
-        <translation>Дыбысты сөндіру/іске қосу</translation>
+        <translation>Дыбысты сөндіру/қосу</translation>
     </message>
     <message>
         <location filename="../lxqtvolume.cpp" line="138"/>
         <source>Volume Control: The following shortcuts can not be registered: %1</source>
-        <translation>Дыбыс деңгейін басқару: Келесі жарлықтарды тіркеу мүмкін емес: %1</translation>
+        <translation>Дыбыс деңгейін басқару: Мына пернелер тіркесімдерін тіркеу мүмкін емес: %1</translation>
     </message>
     <message>
         <location filename="../lxqtvolume.cpp" line="333"/>
@@ -69,12 +69,12 @@
     <message>
         <location filename="../lxqtvolumeconfiguration.ui" line="57"/>
         <source>Behavior</source>
-        <translation>Мінез-құлқы</translation>
+        <translation>Әрекет етуі</translation>
     </message>
     <message>
         <location filename="../lxqtvolumeconfiguration.ui" line="63"/>
         <source>Mute on middle click</source>
-        <translation>Ортаңғы батырмамен шерткенде дыбысты өшіру</translation>
+        <translation>Ортаңғы батырмамен шерткенде дыбысты сөндіру</translation>
     </message>
     <message>
         <location filename="../lxqtvolumeconfiguration.ui" line="70"/>
@@ -104,7 +104,7 @@
     <message>
         <location filename="../lxqtvolumeconfiguration.cpp" line="85"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>Жүйенің әдепкі баптауы</translation>
     </message>
 </context>
 <context>
@@ -122,18 +122,18 @@
     <message>
         <location filename="../volumepopup.cpp" line="540"/>
         <source>Mute</source>
-        <translation>Дыбысын басу</translation>
+        <translation>Дыбысты сөндіру</translation>
     </message>
     <message>
         <location filename="../volumepopup.cpp" line="546"/>
         <location filename="../volumepopup.cpp" line="567"/>
         <source>Set as default output</source>
-        <translation>Негізгі шығыс ретінде орнату</translation>
+        <translation>Әдепкі шығыс ретінде орнату</translation>
     </message>
     <message>
         <location filename="../volumepopup.cpp" line="567"/>
         <source>Default output</source>
-        <translation>Негізгі шығыс</translation>
+        <translation>Әдепкі шығыс</translation>
     </message>
 </context>
 </TS>

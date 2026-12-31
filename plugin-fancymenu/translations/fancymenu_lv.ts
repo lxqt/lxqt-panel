@@ -139,7 +139,7 @@
         <source>Modify or add a shortcut to &apos;lxqt-qdbus openmenu&apos;
 in the compositor settings under Wayland</source>
         <translation>Wayland vidē kompozitora iestatījumos mainiet vai pievienojiet
-saīsņu komandai „lxqt-qdbus openmenu”</translation>
+saīsni komandai „lxqt-qdbus openmenu”</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="187"/>

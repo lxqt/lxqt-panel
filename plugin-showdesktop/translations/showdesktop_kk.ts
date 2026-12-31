@@ -11,7 +11,7 @@
     <message>
         <location filename="../showdesktop.cpp" line="90"/>
         <source>Show Desktop: Global shortcut &apos;%1&apos; cannot be registered</source>
-        <translation>Жұмыс үстелін көрсету: &apos;%1&apos; глобалды пернетақта жарлығын тіркеу мүмкін емес</translation>
+        <translation>Жұмыс үстелін көрсету: «%1» глобалды пернелер тіркесімін тіркеу мүмкін емес</translation>
     </message>
     <message>
         <location filename="../showdesktop.cpp" line="53"/>
