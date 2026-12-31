@@ -104,7 +104,7 @@
     <message>
         <location filename="../lxqtvolumeconfiguration.cpp" line="85"/>
         <source>System default</source>
-        <translation type="unfinished"></translation>
+        <translation>Systeemstandaard</translation>
     </message>
 </context>
 <context>

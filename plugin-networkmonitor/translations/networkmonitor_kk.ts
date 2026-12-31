@@ -6,17 +6,17 @@
     <message>
         <location filename="../lxqtnetworkmonitor.cpp" line="161"/>
         <source>Network interface &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>Желілік интерфейс &lt;b&gt;%1&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;%1&lt;/b&gt; желілік интерфейсі</translation>
     </message>
     <message>
         <location filename="../lxqtnetworkmonitor.cpp" line="162"/>
         <source>Transmitted %1</source>
-        <translation>Жіберілді %1</translation>
+        <translation>%1 жіберілді</translation>
     </message>
     <message>
         <location filename="../lxqtnetworkmonitor.cpp" line="163"/>
         <source>Received %1</source>
-        <translation>Қабылданды %1</translation>
+        <translation>%1 қабылданды</translation>
     </message>
     <message>
         <location filename="../lxqtnetworkmonitor.cpp" line="240"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../lxqtnetworkmonitorconfiguration.ui" line="14"/>
         <source>Network Monitor Settings</source>
-        <translation>Желілік монитор баптаулары</translation>
+        <translation>Желі күйін бақылау баптаулары</translation>
     </message>
     <message>
         <location filename="../lxqtnetworkmonitorconfiguration.ui" line="20"/>
@@ -74,12 +74,12 @@
     <message>
         <location filename="../lxqtnetworkmonitorconfiguration.ui" line="26"/>
         <source>Prefer system icons</source>
-        <translation>Жүйелік таңбашаларды қалау</translation>
+        <translation>Жүйелік таңбашаларға басымдық беру</translation>
     </message>
     <message>
         <location filename="../lxqtnetworkmonitorconfiguration.ui" line="53"/>
         <source>Monitor</source>
-        <translation>Монитор</translation>
+        <translation>Бақылау</translation>
     </message>
     <message>
         <location filename="../lxqtnetworkmonitorconfiguration.ui" line="62"/>
@@ -89,7 +89,7 @@
     <message>
         <location filename="../lxqtnetworkmonitorconfiguration.ui" line="71"/>
         <source>Wireless</source>
-        <translation>Сымсыз</translation>
+        <translation>Сымсыз желі</translation>
     </message>
     <message>
         <location filename="../lxqtnetworkmonitorconfiguration.ui" line="36"/>

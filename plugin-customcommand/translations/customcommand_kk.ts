@@ -6,7 +6,7 @@
     <message>
         <location filename="../colorLabel.cpp" line="36"/>
         <source>Click to change color</source>
-        <translation>Түсті өзгерту үшін шерту</translation>
+        <translation>Түсті өзгерту үшін шертіңіз</translation>
     </message>
     <message>
         <location filename="../colorLabel.cpp" line="65"/>
@@ -29,7 +29,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="344"/>
         <source>Use icon from theme or browse file</source>
-        <translation>Темадан таңбашаны қолдану немесе файлды шолу</translation>
+        <translation>Темадағы таңбашаны қолдану немесе файлды таңдау</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="138"/>
@@ -70,7 +70,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="307"/>
         <source>Use %1 to display command output</source>
-        <translation>Команда шығысын көрсету үшін %1 қолдану</translation>
+        <translation>Команданың шығысын көрсету үшін %1 қолданыңыз</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="214"/>
@@ -85,7 +85,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="200"/>
         <source>Autorotate when the panel is vertical</source>
-        <translation>Панель вертикалды болғанда автоматты түрде бұру</translation>
+        <translation>Панель вертикалды орналасқанда автоматты түрде бұру</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="43"/>
@@ -113,7 +113,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="266"/>
         <source>Repeat command after:</source>
-        <translation>Команданы қайталау уақыты:</translation>
+        <translation>Команданы қайталау аралығы:</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="158"/>
@@ -128,12 +128,12 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="92"/>
         <source>min: </source>
-        <translation>мин: </translation>
+        <translation>ең азы: </translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="114"/>
         <source>max: </source>
-        <translation>макс: </translation>
+        <translation>ең көбі: </translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="190"/>
@@ -158,7 +158,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="366"/>
         <source>Mouse Commands</source>
-        <translation>Тышқан командалары</translation>
+        <translation>Тышқанмен орындалатын командалар</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="372"/>
@@ -168,32 +168,32 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="389"/>
         <source>Wheel Up</source>
-        <translation>Дөңгелекті жоғары</translation>
+        <translation>Дөңгелекті жоғары айналдыру</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.ui" line="406"/>
         <source>Wheel Down</source>
-        <translation>Дөңгелекті төмен</translation>
+        <translation>Дөңгелекті төмен айналдыру</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="37"/>
         <source>command outputs plain text to be used as text of the button</source>
-        <translation>команда батырма мәтіні ретінде пайдаланылатын жай мәтінді шығарады</translation>
+        <translation>команда батырмада көрсетілетін мәтінді шығарады</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="38"/>
         <source>command outputs icon in form of:</source>
-        <translation>команда таңбашаны келесі пішімде шығарады:</translation>
+        <translation>команда таңбашаны мына пішімдердің бірінде шығарады:</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="39"/>
         <source>theme name</source>
-        <translation>тема аты</translation>
+        <translation>тема атауы</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="40"/>
         <source>name of icon resolved to image based on XDG spec</source>
-        <translation>XDG спецификациясы негізіндегі суретке сәйкес келетін таңбаша аты</translation>
+        <translation>XDG сипаттамасына сай сурет файлына сәйкестендірілетін таңбаша атауы</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="41"/>
@@ -208,7 +208,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="43"/>
         <source>plain image stream</source>
-        <translation>жай сурет ағыны</translation>
+        <translation>қарапайым сурет ағыны</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="44"/>
@@ -218,12 +218,12 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="45"/>
         <source>as above but base64 encoded</source>
-        <translation>жоғарыдағыдай, бірақ base64 форматында кодталған</translation>
+        <translation>жоғарыдағыдай, бірақ base64 пішімінде кодталған</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="46"/>
         <source>command outputs structured variables to be used for button visualization in form of:</source>
-        <translation>команда батырманы визуализациялау үшін пайдаланылатын құрылымдық айнымалыларды келесі пішімде шығарады:</translation>
+        <translation>команда батырманың сыртқы түрін анықтайтын құрылымды айнымалыларды мына пішімде шығарады:</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="47"/>
@@ -233,32 +233,32 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="48"/>
         <source>Handled names are:</source>
-        <translation>Өңделетін атаулар:</translation>
+        <translation>Қолданылатын атаулар:</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="49"/>
         <source>string to be used as text of the button</source>
-        <translation>батырма мәтіні ретінде пайдаланылатын жол</translation>
+        <translation>батырмада көрсетілетін мәтін жолы</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="50"/>
         <source>icon to be shown in the button, in the same form as explained before</source>
-        <translation>батырмада көрсетілетін таңбаша, жоғарыда түсіндірілгендей</translation>
+        <translation>жоғарыда сипатталған пішімдегі батырма таңбашасы</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="51"/>
         <source>string to be used as tooltip of the button</source>
-        <translation>батырманың қалқымалы көмегі ретінде пайдаланылатын жол</translation>
+        <translation>батырманың қалқымалы көмегіндегі мәтін жолы</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="52"/>
         <source>All values should be encoded in base64</source>
-        <translation>Барлық мәндер base64 форматында кодталуы тиіс</translation>
+        <translation>Барлық мән base64 пішімінде кодталуы керек</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="53"/>
         <source>Example of script generating structured output:</source>
-        <translation>Құрылымдық шығысты генерациялайтын скрипт мысалы:</translation>
+        <translation>Құрылымды шығыс жасайтын скрипт мысалы:</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="54"/>
@@ -268,7 +268,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="55"/>
         <source>my_image</source>
-        <translation>менің_суретім</translation>
+        <translation>my_image</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="56"/>
@@ -288,7 +288,7 @@
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="65"/>
         <source>Structured</source>
-        <translation>Құрылымдық</translation>
+        <translation>Құрылымды</translation>
     </message>
     <message>
         <location filename="../lxqtcustomcommandconfiguration.cpp" line="278"/>

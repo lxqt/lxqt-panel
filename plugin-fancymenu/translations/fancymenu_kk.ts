@@ -47,17 +47,17 @@
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="67"/>
         <source>Custom font size:</source>
-        <translation>Қаріп өлшемін таңдау:</translation>
+        <translation>Пайдаланушылық қаріп өлшемі:</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="77"/>
         <source> pt</source>
-        <translation> п</translation>
+        <translation> пт</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="90"/>
         <source>Auto-select after:</source>
-        <translation>Автотаңдау, кейін:</translation>
+        <translation>Автоматты таңдау алдындағы кідіріс:</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="100"/>
@@ -77,12 +77,12 @@
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="147"/>
         <source>Keyboard Shortcut</source>
-        <translation>Пернетақта жарлығы</translation>
+        <translation>Пернелер тіркесімі</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="166"/>
         <source>Click the button to record shortcut:</source>
-        <translation>Пернетақта жарлығын жазып алу үшін батырманы басыңыз:</translation>
+        <translation>Пернелер тіркесімін жазып алу үшін батырманы шертіңіз:</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="176"/>
@@ -92,17 +92,17 @@
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="182"/>
         <source>Clear search upon showing menu</source>
-        <translation>Мәзірді көрсеткен кезде іздеу өрісін тазарту</translation>
+        <translation>Мәзір ашылғанда іздеу өрісін тазарту</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="192"/>
         <source>Layout</source>
-        <translation>Жайма</translation>
+        <translation>Орналасу</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="201"/>
         <source>Buttons row position</source>
-        <translation>Батырмалардың қатарда орналасуы</translation>
+        <translation>Батырмалар қатарының орны</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.ui" line="208"/>
@@ -112,7 +112,7 @@
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="84"/>
         <source>Reset</source>
-        <translation>Тастау</translation>
+        <translation>Бастапқы күйіне қайтару</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="114"/>
@@ -138,8 +138,8 @@
         <location filename="../lxqtfancymenuconfiguration.cpp" line="142"/>
         <source>Modify or add a shortcut to &apos;lxqt-qdbus openmenu&apos;
 in the compositor settings under Wayland</source>
-        <translation>Wayland ортасындағы композитор баптауларында &apos;lxqt-qdbus openmenu&apos;
-командасы үшін пернелер жарлығын қосу немесе өзгерту</translation>
+        <translation>«lxqt-qdbus openmenu» командасының пернелер тіркесімін
+Wayland композиторының баптауларында өзгертіңіз немесе қосыңыз</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuconfiguration.cpp" line="187"/>
@@ -167,7 +167,7 @@ in the compositor settings under Wayland</source>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="155"/>
         <source>Search...</source>
-        <translation>Табу...</translation>
+        <translation>Іздеу...</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="161"/>
@@ -187,7 +187,7 @@ in the compositor settings under Wayland</source>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="191"/>
         <source>Add your favorites by right clicking items from categories.</source>
-        <translation>Санатты тышқанның оң жағымен шерту оны таңдамалыларға қосады.</translation>
+        <translation>Қолданбаны таңдамалыларға қосу үшін оны санат тізімінде оң жақ батырмамен шертіңіз.</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="357"/>
@@ -203,8 +203,8 @@ in the compositor settings under Wayland</source>
         <location filename="../lxqtfancymenuwindow.cpp" line="366"/>
         <source>A file with the same name already exists.
 Do you want to overwrite it?</source>
-        <translation>Осылай аталатын файл бар болып тұр.
-Оны үстінен жазу керек пе?</translation>
+        <translation>Бұл атаумен файл бар.
+Оның үстінен жазу керек пе?</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="372"/>
@@ -214,17 +214,17 @@ Do you want to overwrite it?</source>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="373"/>
         <source>The file cannot be overwritten.</source>
-        <translation>Файлды үстінен жазу мүмкін емес.</translation>
+        <translation>Файлдың үстінен жазу мүмкін емес.</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="380"/>
         <source>Copy</source>
-        <translation>Көшіріп алу</translation>
+        <translation>Көшіру</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="393"/>
         <source>Remove from Favorites</source>
-        <translation>Таңдамалылардан өшіру</translation>
+        <translation>Таңдамалылардан алып тастау</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="400"/>
@@ -234,12 +234,12 @@ Do you want to overwrite it?</source>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="717"/>
         <source>No Executable</source>
-        <translation>Орындалатын емес</translation>
+        <translation>Орындалатын файл жоқ</translation>
     </message>
     <message>
         <location filename="../lxqtfancymenuwindow.cpp" line="718"/>
         <source>Cannot find &lt;b&gt;%1&lt;/b&gt; executable.</source>
-        <translation>&lt;b&gt;%1&lt;/b&gt; орындалатын файлы табылмады.</translation>
+        <translation>&lt;b&gt;«%1»&lt;/b&gt; орындалатын файлын табу мүмкін емес.</translation>
     </message>
 </context>
 </TS>

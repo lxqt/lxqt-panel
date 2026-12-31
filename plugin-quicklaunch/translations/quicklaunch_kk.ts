@@ -6,19 +6,19 @@
     <message>
         <location filename="../lxqtquicklaunch.cpp" line="230"/>
         <source>Drop Error</source>
-        <translation>Тастау қатесі</translation>
+        <translation>Сүйреп әкелу қатесі</translation>
     </message>
     <message>
         <location filename="../lxqtquicklaunch.cpp" line="231"/>
         <source>File/URL &apos;%1&apos; cannot be embedded into QuickLaunch for now</source>
-        <translation>&apos;%1&apos; файлы/URL-адресі әзірше жылдам іске қосуға ендіріле алмайды</translation>
+        <translation>«%1» файлын не URL мекенжайын жылдам іске қосу аймағына әзірге қосу мүмкін емес</translation>
     </message>
     <message>
         <location filename="../lxqtquicklaunch.cpp" line="337"/>
         <source>Drop application
 icons here</source>
-        <translation>Бағдарлама таңбашаларын
-осында тастаңыз</translation>
+        <translation>Қолданба таңбашаларын
+осында сүйреп әкеліңіз</translation>
     </message>
 </context>
 <context>
@@ -41,7 +41,7 @@ icons here</source>
     <message>
         <location filename="../quicklaunchbutton.cpp" line="63"/>
         <source>Remove from quicklaunch</source>
-        <translation>Жылдам іске қосудан өшіру</translation>
+        <translation>Жылдам іске қосу аймағынан алып тастау</translation>
     </message>
     <message>
         <location filename="../quicklaunchbutton.cpp" line="72"/>

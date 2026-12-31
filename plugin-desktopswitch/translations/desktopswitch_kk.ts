@@ -6,13 +6,13 @@
     <message>
         <location filename="../desktopswitch.cpp" line="109"/>
         <source>Switch to desktop %1</source>
-        <translation>%1 жұмыс үстеліне ауысу</translation>
+        <translation>%1-жұмыс үстеліне ауысу</translation>
     </message>
     <message>
         <location filename="../desktopswitch.cpp" line="185"/>
         <location filename="../desktopswitch.cpp" line="195"/>
         <source>Desktop %1</source>
-        <translation>%1 жұмыс үстелі</translation>
+        <translation>%1-жұмыс үстелі</translation>
     </message>
 </context>
 <context>
@@ -20,12 +20,12 @@
     <message>
         <location filename="../desktopswitchconfiguration.ui" line="14"/>
         <source>DesktopSwitch Settings</source>
-        <translation>Жұмыс үстелін ауыстырушы баптаулары</translation>
+        <translation>Жұмыс үстелдерін ауыстырғыштың баптаулары</translation>
     </message>
     <message>
         <location filename="../desktopswitchconfiguration.ui" line="46"/>
         <source>Number of rows:</source>
-        <translation>Жолдар саны:</translation>
+        <translation>Жол саны:</translation>
     </message>
     <message>
         <location filename="../desktopswitchconfiguration.ui" line="39"/>
@@ -40,7 +40,7 @@
     <message>
         <location filename="../desktopswitchconfiguration.ui" line="54"/>
         <source>Numbers</source>
-        <translation>Сандар</translation>
+        <translation>Нөмірлер</translation>
     </message>
     <message>
         <location filename="../desktopswitchconfiguration.ui" line="59"/>
@@ -55,7 +55,7 @@
     <message>
         <location filename="../desktopswitchconfiguration.ui" line="72"/>
         <source>If checked, widget will be just an indicator</source>
-        <translation>Белгіленген болса, виджет тек индикатор болады</translation>
+        <translation>Бұл баптау қосылса, виджет тек индикатор ретінде жұмыс істейді</translation>
     </message>
     <message>
         <location filename="../desktopswitchconfiguration.ui" line="75"/>
@@ -70,12 +70,12 @@
     <message>
         <location filename="../desktopswitchconfiguration.cpp" line="80"/>
         <source>Desktop %1</source>
-        <translation>%1 жұмыс үстелі</translation>
+        <translation>%1-жұмыс үстелі</translation>
     </message>
     <message>
         <location filename="../desktopswitchconfiguration.cpp" line="82"/>
         <source>Desktop %1:</source>
-        <translation>%1 жұмыс үстелі:</translation>
+        <translation>%1-жұмыс үстелі:</translation>
     </message>
 </context>
 <context>
@@ -88,7 +88,7 @@
     <message>
         <location filename="../desktopswitch.cpp" line="360"/>
         <source>DesktopSwitch is unsupported on current platform: %1</source>
-        <translation>Жұмыс үстелін ауыстырушы ағымдағы %1 платформасында қолдау көрсетілмейді</translation>
+        <translation>%1 платформасы жұмыс үстелдерін ауыстырғышты қолдамайды</translation>
     </message>
 </context>
 </TS>

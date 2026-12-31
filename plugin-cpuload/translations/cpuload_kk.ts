@@ -29,12 +29,12 @@
     <message>
         <location filename="../lxqtcpuloadconfiguration.ui" line="33"/>
         <source>Update interval:</source>
-        <translation>Жаңарту интервалы:</translation>
+        <translation>Жаңарту аралығы:</translation>
     </message>
     <message>
         <location filename="../lxqtcpuloadconfiguration.ui" line="40"/>
         <source>sec</source>
-        <translation>сек</translation>
+        <translation>с</translation>
     </message>
     <message>
         <location filename="../lxqtcpuloadconfiguration.ui" line="62"/>

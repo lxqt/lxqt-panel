@@ -60,7 +60,7 @@
     <message>
         <location filename="../src/kbdstateconfig.ui" line="20"/>
         <source>Lock Indicators</source>
-        <translation>Блоктау индикаторлары</translation>
+        <translation>Құлыптау индикаторлары</translation>
     </message>
     <message>
         <location filename="../src/kbdstateconfig.ui" line="26"/>
@@ -85,17 +85,17 @@
     <message>
         <location filename="../src/kbdstateconfig.ui" line="62"/>
         <source>Switching policy</source>
-        <translation>Ауыстыру саясаты</translation>
+        <translation>Ауыстыру тәртібі</translation>
     </message>
     <message>
         <location filename="../src/kbdstateconfig.ui" line="99"/>
         <source>Flags path pattern:</source>
-        <translation>Жалаушалар жолының үлгісі:</translation>
+        <translation>Жалауша файлдары жолының үлгісі:</translation>
     </message>
     <message>
         <location filename="../src/kbdstateconfig.ui" line="106"/>
         <source>File path pattern for country flags. Must contain &lt;strong&gt;%1&lt;/strong&gt; which is replaced by the two letter ISO country code (lower case).&lt;br&gt;&lt;br&gt;Example: /usr/share/iso-flags-svg/country-squared/%1.svg</source>
-        <translation>Ел жалаушаларына арналған файл жолының үлгісі. Оның құрамында екі әріпті ISO ел кодымен (кіші әріптермен) алмастырылатын &lt;strong&gt;%1&lt;/strong&gt; болуы тиіс.&lt;br&gt;&lt;br&gt;Мысалы: /usr/share/iso-flags-svg/country-squared/%1.svg</translation>
+        <translation>Ел жалаушаларына арналған файл жолының үлгісі. Үлгіде &lt;strong&gt;%1&lt;/strong&gt; болуы керек. Оның орнына елдің екі кіші әріптен тұратын ISO коды қойылады.&lt;br&gt;&lt;br&gt;Мысалы: /usr/share/iso-flags-svg/country-squared/%1.svg</translation>
     </message>
     <message>
         <location filename="../src/kbdstateconfig.ui" line="116"/>
@@ -110,12 +110,12 @@
     <message>
         <location filename="../src/kbdstateconfig.ui" line="79"/>
         <source>Window</source>
-        <translation>Терезе</translation>
+        <translation>Әр терезеге бөлек</translation>
     </message>
     <message>
         <location filename="../src/kbdstateconfig.ui" line="89"/>
         <source>Application</source>
-        <translation>Қолданба</translation>
+        <translation>Әр қолданбаға бөлек</translation>
     </message>
 </context>
 </TS>

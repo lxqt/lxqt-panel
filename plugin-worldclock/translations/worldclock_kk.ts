@@ -19,7 +19,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="24"/>
         <source>Display &amp;format</source>
-        <translation>Көрсетілу &amp;пішімі</translation>
+        <translation>Көрсету &amp;пішімі</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="30"/>
@@ -49,7 +49,7 @@
         <location filename="../lxqtworldclockconfiguration.ui" line="60"/>
         <location filename="../lxqtworldclockconfiguration.ui" line="287"/>
         <source>Custom</source>
-        <translation>Таңдауыңызша</translation>
+        <translation>Пайдаланушылық</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="89"/>
@@ -59,7 +59,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="96"/>
         <source>Pad &amp;hour with zero</source>
-        <translation>&amp;Сағатты нөлмен толықтыру</translation>
+        <translation>&amp;Сағат мәнінің алдына нөл қосу</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="116"/>
@@ -92,13 +92,13 @@
         <location filename="../lxqtworldclockconfiguration.ui" line="159"/>
         <location filename="../lxqtworldclockconfiguration.ui" line="248"/>
         <source>Before</source>
-        <translation>Дейін</translation>
+        <translation>Алдында</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="164"/>
         <location filename="../lxqtworldclockconfiguration.ui" line="253"/>
         <source>After</source>
-        <translation>Кейін</translation>
+        <translation>Соңында</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="186"/>
@@ -108,7 +108,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="191"/>
         <source>Abbreviation</source>
-        <translation>Аббревиатура</translation>
+        <translation>Қысқартылған атауы</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="431"/>
@@ -120,7 +120,7 @@
         <location filename="../lxqtworldclockconfiguration.ui" line="436"/>
         <location filename="../lxqtworldclockconfiguration.cpp" line="593"/>
         <source>Custom name</source>
-        <translation>Өз атауыңыз</translation>
+        <translation>Пайдаланушылық атау</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="103"/>
@@ -130,7 +130,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="196"/>
         <source>Location identifier</source>
-        <translation>Орналасу идентификаторы</translation>
+        <translation>Орын идентификаторы</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="212"/>
@@ -165,17 +165,17 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="330"/>
         <source>Pad d&amp;ay with zero</source>
-        <translation>Кү&amp;нді нөлмен толықтыру</translation>
+        <translation>Кү&amp;н мәнінің алдына нөл қосу</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="337"/>
         <source>&amp;Long month and day of week names</source>
-        <translation>Ай мен апта &amp;күнінің ұзын атаулары</translation>
+        <translation>Айлар мен апта &amp;күндерінің толық атаулары</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="350"/>
         <source>Ad&amp;vanced manual format</source>
-        <translation>Кеңейтілген қо&amp;лмен пішімдеу</translation>
+        <translation>Пішімді қо&amp;лмен баптау</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="377"/>
@@ -195,7 +195,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="456"/>
         <source>&amp;Remove</source>
-        <translation>Ө&amp;шіру</translation>
+        <translation>&amp;Алып тастау</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="466"/>
@@ -205,7 +205,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="476"/>
         <source>&amp;Edit custom name ...</source>
-        <translation>Таңдаулы атын &amp;түзету ...</translation>
+        <translation>Пайдаланушылық атауды &amp;түзету ...</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="486"/>
@@ -220,12 +220,12 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="518"/>
         <source>Change displayed time zone with mouse wheel</source>
-        <translation>Көрсетілген уақыт белдеуін тышқан дөңгелегімен өзгерту</translation>
+        <translation>Уақыт белдеуін тышқан дөңгелегімен ауыстыру</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="525"/>
         <source>&lt;b&gt;Note:&lt;/b&gt; Middle-click the clock to view the time and date for all configured timezones.</source>
-        <translation>&lt;b&gt;Ескертпе:&lt;/b&gt; Барлық бапталған уақыт белдеулерінің уақыты мен күнін көру үшін сағатқа ортаңғы батырмамен шертіңіз.</translation>
+        <translation>&lt;b&gt;Ескертпе:&lt;/b&gt; Бапталған барлық уақыт белдеуінің уақыты мен күнін көру үшін сағатты ортаңғы батырмамен шертіңіз.</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="536"/>
@@ -235,7 +235,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="542"/>
         <source>Auto&amp;rotate when the panel is vertical</source>
-        <translation>Панель вертикалды болғанда авто-&amp;бұру</translation>
+        <translation>Панель вертикалды орналасқанда автоматты түрде &amp;бұру</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="552"/>
@@ -245,7 +245,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.ui" line="562"/>
         <source>S&amp;how tooltip</source>
-        <translation>Кеңесті &amp;көрсету</translation>
+        <translation>Қалқымалы көмекті &amp;көрсету</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfiguration.cpp" line="110"/>
@@ -255,7 +255,7 @@
     <message>
         <location filename="../lxqtworldclockconfiguration.cpp" line="592"/>
         <source>Input custom time zone name</source>
-        <translation>Таңдаулы уақыт белдеуінің атын енгізу</translation>
+        <translation>Уақыт белдеуінің пайдаланушылық атауын енгізіңіз</translation>
     </message>
 </context>
 <context>
@@ -263,7 +263,7 @@
     <message>
         <location filename="../lxqtworldclockconfigurationmanualformat.ui" line="14"/>
         <source>World Clock Manual Format Configuration</source>
-        <translation>Дүниежүзілік сағаттың қолмен пішімдеу конфигурациясы</translation>
+        <translation>Дүниежүзілік сағат пішімін қолмен баптау</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfigurationmanualformat.ui" line="75"/>
@@ -302,7 +302,7 @@
 &lt;tr&gt;&lt;td&gt;TTTTTT&lt;/td&gt;&lt;td&gt;the timezone custom name. You can change it the &apos;Time zones&apos; tab of the configuration window&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;br /&gt;&lt;b&gt;Notes:&lt;/b&gt; &lt;ul&gt;&lt;li&gt;Any characters in the pattern that are not in the ranges of [&apos;a&apos;..&apos;z&apos;] and [&apos;A&apos;..&apos;Z&apos;] will be treated as quoted text. For instance, characters like &apos;:&apos;, &apos;.&apos;, &apos; &apos;, &apos;#&apos; and &apos;@&apos; will appear in the resulting time text even they are not enclosed within single quotes. The single quote is used to &apos;escape&apos; letters. Two single quotes in a row, whether inside or outside a quoted sequence, represent a &apos;real&apos; single quote.&lt;/li&gt;&lt;li&gt;Minimal update interval is 1 second. If z or zzz is configured time is shown with the milliseconds fraction, but not updated on millisecond basis (avoiding big performance hit).&lt;/li&gt;&lt;ul&gt;
 </source>
-        <translation>&lt;h1&gt;Таңдаулы күн/уақыт пішімінің синтаксисі&lt;/h1&gt;
+        <translation>&lt;h1&gt;Пайдаланушылық күн/уақыт пішімінің синтаксисі&lt;/h1&gt;
 &lt;p&gt;Күн үлгісі — таңбалар жолы, мұнда пішімдеу кезінде белгілі бір таңбалар жолы күнтізбеден алынған күн және уақыт деректерімен ауыстырылады немесе талдау кезінде күнтізбе үшін деректерді жасауға пайдаланылады.&lt;/p&gt;
 &lt;p&gt;Төмендегі күн өрісінің таңбалар кестесінде берілген жергілікті нұсқа үшін сәйкес пішімдерді көрсету үшін үлгілерде қолданылатын таңбалар бар, мысалы, жыл үшін yyyy. Таңбалар бірнеше рет қолданылуы мүмкін. Мысалы, егер y жыл үшін қолданылса, &apos;yy&apos; &apos;99&apos; нәтижесін беруі мүмкін, ал &apos;yyyy&apos; &apos;1999&apos; береді. Көптеген сандық өрістер үшін таңбалар саны өріс енін көрсетеді. Мысалы, егер h сағат болса, &apos;h&apos; &apos;5&apos; нәтижесін беруі мүмкін, бірақ &apos;hh&apos; &apos;05&apos; береді. Кейбір таңбалар үшін сан қысқартылған немесе толық пішімнің қолданылатынын көрсетеді, бірақ төменде берілгендей басқа таңдаулар болуы мүмкін.&lt;/p&gt;
 &lt;p&gt;Екі жалқы тырнақша жалқы тырнақшаның өзін білдіреді (тырнақша ішінде немесе сыртында). Жалқы тырнақша ішіндегі мәтін ешқандай жолмен түсіндірілмейді (екі іргелес жалқы тырнақшадан басқа). Әйтпесе, a-дан z-ге дейінгі және A-дан Z-ге дейінгі барлық ASCII әріптері синтаксистік таңбалар ретінде сақталады және олар әріп ретінде көрсетілуі үшін тырнақшаға алынуы керек. Сонымен қатар, кейбір ASCII тыныс белгілері болашақта айнымалы болуы мүмкін (мысалы, &quot;:&quot; уақыт ажыратқышы ретінде және &quot;/&quot; күн ажыратқышы ретінде түсіндіріліп, көрсету кезінде тиісті жергілікті таңбалармен ауыстырылады).&lt;br /&gt;&lt;/p&gt;
@@ -334,8 +334,8 @@
 &lt;tr&gt;&lt;td&gt;TTT&lt;/td&gt;&lt;td&gt;уақыт белдеуінің аббревиатурасы&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;TTTT&lt;/td&gt;&lt;td&gt;уақыт белдеуінің қысқаша көрсетілетін аты&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;TTTTT&lt;/td&gt;&lt;td&gt;уақыт белдеуінің толық көрсетілетін аты&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;TTTTTT&lt;/td&gt;&lt;td&gt;уақыт белдеуінің таңдаулы аты. Оны баптау терезесінің &apos;Уақыт белдеулері&apos; бетінде өзгертуге болады&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;br /&gt;&lt;b&gt;Ескертпелер:&lt;/b&gt; &lt;ul&gt;&lt;li&gt;Үлгідегі [&apos;a&apos;..&apos;z&apos;] және [&apos;A&apos;..&apos;Z&apos;] ауқымына жатпайтын кез келген таңбалар тырнақшаға алынған мәтін ретінде қарастырылады. Мысалы, &apos;:&apos;, &apos;.&apos;, &apos; &apos;, &apos;#&apos; және &apos;@&apos; сияқты таңбалар жалқы тырнақшаға алынбаса да нәтижелі уақыт мәтінінде пайда болады. Жалқы тырнақша әріптерді &apos;экрандау&apos; үшін қолданылады. Қатар тұрған екі жалқы тырнақша, тырнақшаға алынған кезектің ішінде немесе сыртында болсын, &apos;нақты&apos; жалқы тырнақшаны білдіреді.&lt;/li&gt;&lt;li&gt;Минималды жаңарту аралығы — 1 секунд. Егер z немесе zzz бапталса, уақыт миллисекунд бөлшегімен көрсетіледі, бірақ миллисекунд негізінде жаңартылмайды (үлкен өнімділік жоғалуын болдырмау үшін).&lt;/li&gt;&lt;ul&gt;
+&lt;tr&gt;&lt;td&gt;TTTTTT&lt;/td&gt;&lt;td&gt;уақыт белдеуінің пайдаланушылық атауы. Оны баптау терезесінің «Уақыт белдеулері» бетінде өзгертуге болады&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;br /&gt;&lt;b&gt;Ескертпелер:&lt;/b&gt; &lt;ul&gt;&lt;li&gt;Үлгідегі [&apos;a&apos;..&apos;z&apos;] және [&apos;A&apos;..&apos;Z&apos;] ауқымына жатпайтын кез келген таңбалар тырнақшаға алынған мәтін ретінде қарастырылады. Мысалы, &apos;:&apos;, &apos;.&apos;, &apos; &apos;, &apos;#&apos; және &apos;@&apos; сияқты таңбалар жалқы тырнақшаға алынбаса да нәтижелі уақыт мәтінінде пайда болады. Жалқы тырнақша әріптерді «экрандау» үшін қолданылады. Қатар тұрған екі жалқы тырнақша, тырнақшаға алынған кезектің ішінде немесе сыртында болсын, «нақты» жалқы тырнақшаны білдіреді.&lt;/li&gt;&lt;li&gt;Минималды жаңарту аралығы — 1 секунд. Егер z немесе zzz бапталса, уақыт миллисекунд бөлшегімен көрсетіледі, бірақ миллисекунд негізінде жаңартылмайды (үлкен өнімділік жоғалуын болдырмау үшін).&lt;/li&gt;&lt;ul&gt;
 </translation>
     </message>
 </context>
@@ -354,7 +354,7 @@
     <message>
         <location filename="../lxqtworldclockconfigurationtimezones.ui" line="41"/>
         <source>Name</source>
-        <translation>Аты</translation>
+        <translation>Атауы</translation>
     </message>
     <message>
         <location filename="../lxqtworldclockconfigurationtimezones.ui" line="46"/>

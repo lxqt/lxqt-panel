@@ -6,7 +6,7 @@
     <message>
         <location filename="../lxqttaskbar.cpp" line="651"/>
         <source>Activate task %1</source>
-        <translation>%1 тапсырмасын белсендіру</translation>
+        <translation>«%1» тапсырмасын белсендіру</translation>
     </message>
 </context>
 <context>
@@ -24,12 +24,12 @@
     <message>
         <location filename="../lxqttaskbutton.cpp" line="584"/>
         <source>&amp;All Desktops</source>
-        <translation>&amp;Барлық жұмыс үстелдері</translation>
+        <translation>&amp;Барлық жұмыс үстеліне</translation>
     </message>
     <message>
         <location filename="../lxqttaskbutton.cpp" line="594"/>
         <source>Desktop &amp;%1</source>
-        <translation>Жұмыс үстелі &amp;%1</translation>
+        <translation>&amp;%1-жұмыс үстелі</translation>
     </message>
     <message>
         <location filename="../lxqttaskbutton.cpp" line="604"/>
@@ -59,17 +59,17 @@
     <message>
         <location filename="../lxqttaskbutton.cpp" line="639"/>
         <source>Ma&amp;ximize</source>
-        <translation>Жа&amp;зық қылу</translation>
+        <translation>Жа&amp;ю</translation>
     </message>
     <message>
         <location filename="../lxqttaskbutton.cpp" line="648"/>
         <source>Maximize vertically</source>
-        <translation>Вертикалды жазық қылу</translation>
+        <translation>Вертикалды жаю</translation>
     </message>
     <message>
         <location filename="../lxqttaskbutton.cpp" line="655"/>
         <source>Maximize horizontally</source>
-        <translation>Горизонталды жазық қылу</translation>
+        <translation>Горизонталды жаю</translation>
     </message>
     <message>
         <location filename="../lxqttaskbutton.cpp" line="663"/>
@@ -84,12 +84,12 @@
     <message>
         <location filename="../lxqttaskbutton.cpp" line="679"/>
         <source>Roll down</source>
-        <translation>Төмен жинау</translation>
+        <translation>Атау жолағынан қайта ашу</translation>
     </message>
     <message>
         <location filename="../lxqttaskbutton.cpp" line="687"/>
         <source>Roll up</source>
-        <translation>Жоғары жинау</translation>
+        <translation>Атау жолағына жинау</translation>
     </message>
     <message>
         <location filename="../lxqttaskbutton.cpp" line="696"/>
@@ -145,7 +145,7 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="43"/>
         <source>Show only windows from desktop</source>
-        <translation>Тек жұмыс үстеліндегі терезелерді көрсету</translation>
+        <translation>Тек таңдалған жұмыс үстеліндегі терезелерді көрсету</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="55"/>
@@ -155,12 +155,12 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="62"/>
         <source>Show only minimized windows</source>
-        <translation>Тек жиырылған терезелерді көрсету</translation>
+        <translation>Тек қайырылған терезелерді көрсету</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="69"/>
         <source>Raise minimized windows on current desktop</source>
-        <translation>Ағымдағы жұмыс үстелінде жиырылған терезелерді жазу</translation>
+        <translation>Қайырылған терезелерді ағымдағы жұмыс үстелінде алға шығару</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="76"/>
@@ -176,12 +176,12 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="257"/>
         <source>Exclude from taskbar</source>
-        <translation>Тапсырмалар панелінен шығару</translation>
+        <translation>Тапсырмалар панелінде көрсетпеу</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="55"/>
         <source>Cycle windows on wheel scrolling</source>
-        <translation>Дөңгелекті айналдыру кезінде терезелерді ауыстыру</translation>
+        <translation>Тышқан дөңгелегін айналдырып терезелерді ауыстыру</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="143"/>
@@ -191,7 +191,7 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="152"/>
         <source>Show popup on mouse hover</source>
-        <translation>Тышқанды үстіне апарғанда қалқымалы терезені көрсету</translation>
+        <translation>Курсорды үстіне апарғанда қалқымалы терезені көрсету</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="169"/>
@@ -206,7 +206,7 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="188"/>
         <source>Maximum button width</source>
-        <translation>Батырманың максималды ені</translation>
+        <translation>Батырманың ең үлкен ені</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="125"/>
@@ -223,22 +223,22 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="112"/>
         <source>Wheel Delta Threshold</source>
-        <translation>Дөңгелек дельтасының шегі</translation>
+        <translation>Дөңгелекті айналдыру қадамының шегі</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="162"/>
         <source>Put buttons of the same class next to each other</source>
-        <translation>Бір класс батырмаларын қатар орналастыру</translation>
+        <translation>Бір кластағы батырмаларды қатар орналастыру</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="214"/>
         <source>Maximum button height</source>
-        <translation>Батырманың максималды биіктігі</translation>
+        <translation>Батырманың ең үлкен биіктігі</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="240"/>
         <source>Auto&amp;rotate buttons when the panel is vertical</source>
-        <translation>Панель вертикалды болғанда батырмаларды авто&amp;бұру</translation>
+        <translation>Панель вертикалды орналасқанда батырмаларды автоматты түрде &amp;бұру</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.ui" line="247"/>
@@ -263,27 +263,27 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="54"/>
         <source>Disabled</source>
-        <translation>Сөндірілген</translation>
+        <translation>Сөндірулі</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="56"/>
         <source>Scroll up to raise, down to minimize</source>
-        <translation>Көтеру үшін жоғары айналдыру, қайыру үшін төмен айналдыру</translation>
+        <translation>Терезені алға шығару үшін жоғары, қайыру үшін төмен айналдыру</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="57"/>
         <source>Scroll up to minimize, down to raise</source>
-        <translation>Қайыру үшін жоғары айналдыру, көтеру үшін төмен айналдыру</translation>
+        <translation>Терезені қайыру үшін жоғары, алға шығару үшін төмен айналдыру</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="58"/>
         <source>Scroll up to move to next desktop, down to previous</source>
-        <translation>Келесі жұмыс үстеліне ауысу үшін жоғары айналдыру, алдыңғысына өту үшін төмен айналдыру</translation>
+        <translation>Келесі жұмыс үстеліне ауысу үшін жоғары, алдыңғысына ауысу үшін төмен айналдыру</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="59"/>
         <source>Scroll up to move to previous desktop, down to next</source>
-        <translation>Алдыңғы жұмыс үстеліне ауысу үшін жоғары айналдыру, келесісіне өту үшін төмен айналдыру</translation>
+        <translation>Алдыңғы жұмыс үстеліне ауысу үшін жоғары, келесісіне ауысу үшін төмен айналдыру</translation>
     </message>
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="64"/>
@@ -293,7 +293,7 @@
     <message>
         <location filename="../lxqttaskbarconfiguration.cpp" line="71"/>
         <source>Desktop %1</source>
-        <translation>Жұмыс үстелі %1</translation>
+        <translation>%1-жұмыс үстелі</translation>
     </message>
 </context>
 </TS>
