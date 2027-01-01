@@ -1437,10 +1437,8 @@ bool LXQtPanel::event(QEvent *event)
     case QEvent::DragEnter:
         dynamic_cast<QDropEvent *>(event)->setDropAction(Qt::IgnoreAction);
         event->accept();
-#if __cplusplus >= 201703L
         [[fallthrough]];
-#endif
-        // fall through
+
     case QEvent::Enter:
         mShowDelayTimer.start();
         break;
@@ -1451,7 +1449,6 @@ bool LXQtPanel::event(QEvent *event)
         hidePanel();
         break;
 
-#if (QT_VERSION >= QT_VERSION_CHECK(6,8,0))
     case QEvent::Paint:
     // NOTE: Starting from Qt 6.8.0, random artifacts are possible in
     // translucent windows under Wayland. This a workaround.
@@ -1465,7 +1462,6 @@ bool LXQtPanel::event(QEvent *event)
         p.setCompositionMode(origMode);
     }
     break;
-#endif
 
     default:
         break;

@@ -44,10 +44,8 @@ bool WindowNotifier::eventFilter(QObject * watched, QEvent * event)
     {
         case QEvent::Close:
             watched->removeEventFilter(this);
-#if __cplusplus >= 201703L
             [[fallthrough]];
-#endif
-            // fall through
+
         case QEvent::Hide:
             if (mShownWindows.end() != it)
                 mShownWindows.erase(it);
